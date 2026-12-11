@@ -1738,3 +1738,25 @@ binding to another name never fired, so those controls shipped unbound on the
 keyboard. Checked in the window on a virtual display: with 1, Return, left Shift and Up held, Chimera
 reports Number1, Enter, Shift and Up. Left and right names stay beside the
 merged one, for a setup with the merging off.
+
+## 2026-12-11: the drawing switch is in no state (Chimera's turbo states check)
+
+Chimera's Turbo seek runs frames without drawing them
+(`SetRenderingEnabled(0)`) and stores states on the way. This core always
+draws (`driver_blit` copies only the rows PCem changed, so the picture is
+read by later frames and stays in the state), but the drawing switch it
+records, `g_renderEnabled`, was in memory a state holds. A state stored on
+such a frame held the switch off, and one stored on the same frame played
+normally held it on: the machine was the same, but the states were not the
+same bytes, and TAStudio's state history check reported them as bad. Nothing
+acts on the switch, so it is now `ECL_INVISIBLE`. A state is the same size
+as before (2,596,075 bytes at frame 500 of the free PC's project, 2,596,083
+after).
+
+The owner decided that every core's test script runs Chimera's check for
+this (user-decided, 2026-12-10). The gate's free PC legs now make a project
+of the free Xi 8088 with a blank floppy and 600 idle frames, whose BIOS
+screen fills in as it runs, and compare the states at frames 300, 450 and
+600 stored drawn and not drawn (`chimera-run --check-turbo-states`, about 3
+seconds). Before the change it named `g_renderEnabled`; with the change
+undone on purpose it failed again, naming it.

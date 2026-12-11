@@ -140,7 +140,7 @@ fi
 #                        names (and nasm and cmake to build it)
 fb="${PCEM_FREE_BIOS_SRC:-}"
 if [ -z "$fb" ]; then
-	report SKIP "free PC: every leg (four)" "needs PCEM_FREE_BIOS_SRC (a checkout of tests/free-bios/8088_bios.ref), nasm and cmake"
+	report SKIP "free PC: every leg (five)" "needs PCEM_FREE_BIOS_SRC (a checkout of tests/free-bios/8088_bios.ref), nasm and cmake"
 elif ! sh "$root/tests/free-bios/build.sh" "$fb" "$work/free-bios" > "$work/free-bios.log" 2>&1; then
 	report FAIL "free PC: the BIOS builds" "$(tail -3 "$work/free-bios.log" | tr '\n' ' ')"
 else
@@ -192,6 +192,22 @@ PY
 		report PASS "free PC: a state taken and loaded replays the same" "state at frame 300 of 600"
 	else
 		report FAIL "free PC: a state taken and loaded replays the same" "${xs:-no STATE line}"
+	fi
+	# A Turbo seek runs frames without drawing them and stores states on the
+	# way: each must be the same bytes as a state stored after the same frames
+	# drawn (the drawing switch is in no state). A project of the free PC, a
+	# blank floppy and 600 idle frames, whose BIOS screen fills in as it runs.
+	python3 -c "open('$xw/blank.img','wb').write(bytes(1474560))"
+	python3 -c "open('$xw/movie.txt','w').write(('|' + '    0,' * 8 + '.' * 110 + '|\\n') * 600)"
+	xfw="--firmware xi8088_bios-xi8088.bin=$xw/xi8088_bios-xi8088.bin --firmware mda.rom=$xw/mda.rom"
+	# shellcheck disable=SC2086
+	if "$run" --new-project "$xw/p.chimeraProject" "$pkg" "$xw/blank.img" --movie "$xw/movie.txt" --settings "$xiset" $xfw \
+	   > "$work/turbo.make.log" 2>&1 \
+	   && "$run" --project "$xw/p.chimeraProject" "$pkg" $xfw --check-turbo-states 300,450,600 > "$work/turbo.log" 2>&1 \
+	   && [ "$(grep -c ': the same' "$work/turbo.log")" = 3 ]; then
+		report PASS "free PC: Turbo stores the states play does" "frames 300, 450 and 600 drawn and not drawn: the same bytes"
+	else
+		report FAIL "free PC: Turbo stores the states play does" "$(grep -m1 ': differs' "$work/turbo.log" | cut -c14-) $(grep -m1 '^turbo-states   ' "$work/turbo.log" | cut -c16-) (see build/gate/turbo.log)"
 	fi
 fi
 

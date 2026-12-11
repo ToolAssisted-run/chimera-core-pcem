@@ -143,7 +143,11 @@ static char g_loadError[512];
 static int  g_width = 640, g_height = 480;
 static long g_blits;
 static int  g_inputRead;
-static int  g_renderEnabled = 1;
+/* The drawing switch is in no savestate: a Turbo seek runs frames without
+ * drawing them, and a state stored on the way must be the same bytes as one
+ * stored after the same frames drawn. Nothing acts on it (driver_blit always
+ * draws), so it says only what the frontend last asked. */
+ECL_INVISIBLE static int g_renderEnabled = 1;
 
 /* the frame slice, from the fps setting */
 static uint64_t g_frameMs = 10;
