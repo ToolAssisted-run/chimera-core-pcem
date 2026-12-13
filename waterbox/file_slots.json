@@ -7,7 +7,10 @@
     "back into this slot to carry on from.",
     "There is deliberately no slot for a PCem .cfg: the machine is composed from",
     "settings, and letting a user paste in a config would reintroduce exactly the",
-    "desync class the sandbox removes."
+    "desync class the sandbox removes.",
+    "The cdrom slot takes up to 16 CDs: the first is in the drive at power-on,",
+    "and the CD Swap button puts in the next, in this order, then the first",
+    "again."
   ],
   "slots": [
     {
@@ -30,7 +33,7 @@
       "id": "cdrom",
       "title": "slot.cdrom",
       "min": 0,
-      "max": -1,
+      "max": 16,
       "formats": ["iso", "cue"],
       "help": "slot.cdrom.help"
     },

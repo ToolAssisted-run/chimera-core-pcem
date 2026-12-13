@@ -198,7 +198,7 @@ PY
 	# drawn (the drawing switch is in no state). A project of the free PC, a
 	# blank floppy and 600 idle frames, whose BIOS screen fills in as it runs.
 	python3 -c "open('$xw/blank.img','wb').write(bytes(1474560))"
-	python3 -c "open('$xw/movie.txt','w').write(('|' + '    0,' * 8 + '.' * 110 + '|\\n') * 600)"
+	python3 -c "import json; n=len(json.load(open('$here/waterbox.config'))['input']['buttons']); open('$xw/movie.txt','w').write(('|' + '    0,' * 8 + '.' * n + '|\\n') * 600)"
 	xfw="--firmware xi8088_bios-xi8088.bin=$xw/xi8088_bios-xi8088.bin --firmware mda.rom=$xw/mda.rom"
 	# shellcheck disable=SC2086
 	if "$run" --new-project "$xw/p.chimeraProject" "$pkg" "$xw/blank.img" --movie "$xw/movie.txt" --settings "$xiset" $xfw \
@@ -228,13 +228,14 @@ settings='{"system":"x86 PC","machine":"ga686bx - [Slot 1] Gigabyte GA-686BX",
  "driveAType":"3.5\" 2.88M","driveBType":"5.25\" 1.2M","videoSpeed":"Fast VLB/PCI",
  "fpsNumerator":100,"fpsDenominator":1}'
 frames=1500
-python3 - "$work/movie.txt" "$frames" <<'PY'
-import sys
+python3 - "$work/movie.txt" "$frames" "$here/waterbox.config" <<'PY'
+import json, sys
 out, n = sys.argv[1], int(sys.argv[2])
+buttons = len(json.load(open(sys.argv[3]))["input"]["buttons"])
 # eight axes now: two relative mouse, two absolute mouse POSITION, four
 # joystick. A position of zero is the left edge, and since it never changes
 # and the first frame deliberately places nothing, this movie moves no mouse.
-line = "|" + "    0," * 8 + "." * 110 + "|\n"
+line = "|" + "    0," * 8 + "." * buttons + "|\n"
 open(out, "w").write(line * n)
 PY
 
@@ -870,6 +871,123 @@ ATLIT
 	fi
 else
 	report SKIP "an IBM AT POSTs without asking for F1" "no ibmat ROMs at $roms/ibmat"
+fi
+
+# ------------------------------------------------ 4k. CD Swap (chimera#807)
+# A project's cdrom slot holds up to 16 CDs, and the CD Swap button puts the
+# next one in the drive. Two small discs made here (tests/cd-swap/make-iso.py,
+# one file, MARKER.TXT, starting "A" on one and "B" on the other), both in the
+# slot, and the test program's floppy (tests/cd-swap/cdswap.asm), which every
+# eight BIOS ticks asks the drive (the secondary channel's master, CD-ROM
+# Channel 2) TEST UNIT READY, counts the NOT READY and UNIT ATTENTION answers
+# (with REQUEST SENSE), and reads MARKER.TXT, keeping at 0600h what it found.
+# CD Swap is pressed at frames CDS1 and CDS2: the program reads A, then B,
+# then A again, and each swap is told to the machine as PCem's own CD-ROM
+# menu tells it: one UNIT ATTENTION more a swap than the run without them.
+CDF=3600 CDS1=2800 CDS2=3200 CDMID=3000
+cs="$work/cdswap"; rm -rf "$cs"; mkdir -p "$cs"
+if ! sh "$root/tests/cd-swap/build.sh" "$cs/files" > "$work/cdswap-build.log" 2>&1; then
+	report FAIL "CD Swap: the test files build" "see build/gate/cdswap-build.log"
+else
+	cdbtn=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['input']['buttons'].index('CD Swap'))" "$here/waterbox.config")
+	cdset='{"system":"x86 PC","machine":"ga686bx - [Slot 1] Gigabyte GA-686BX","cpu":"Pentium II/450","fpu":"builtin","dynarec":true,"memSizeKB":16384,"videoCard":"v3_3000 - 3DFX Voodoo 3 3000","soundCard":"none - None","hddController":"ide - [IDE] Standard IDE","mouseType":"2-button mouse (PS/2)","driveAType":"Auto","driveBType":"None","videoSpeed":"Fast VLB/PCI","fpsNumerator":100,"fpsDenominator":1}'
+	# cd_run <name> <discs: "discA.iso" or "discA.iso discB.iso"> [run-wbx options]:
+	# a run in $cs/<name>, its memory in $cs/<name>.ram, its output in $cs/<name>.txt
+	cd_run() {
+		n=$1 discs=$2; shift 2
+		rm -rf "$cs/$n"; mkdir -p "$cs/$n"
+		cp "$gw/ga686bx_6BX.F2a" "$gw/voodoo3_3000_3k12sd.rom" "$gw/mda.rom" "$cs/files/cdswap.img" "$cs/$n/"
+		for x in $discs; do cp "$cs/files/$x" "$cs/$n/"; done
+		printf '%s' "$cdset" > "$cs/$n/settings"
+		python3 -c "import json, sys; print(json.dumps({'floppy_a': ['cdswap.img'], 'cdrom': sys.argv[1:]}))" $discs > "$cs/$n/slots"
+		"$root/build/wbx/run-wbx" "$root/build/wbx/pcem.wbx" "$cs/$n" "$CDF" --dump-ram "$cs/$n.ram" "$@" \
+			> "$cs/$n.txt" 2> "$cs/$n.err" || true
+	}
+	swaps="--press $CDS1=$cdbtn --press $CDS2=$cdbtn"
+	cd_run swap "discA.iso discB.iso" $swaps --digests
+	cd_run noswap "discA.iso discB.iso" --digests
+	cd_run one "discA.iso" $swaps --digests
+	cd_run one-none "discA.iso" --digests
+	cd_run rerecord "discA.iso discB.iso" $swaps --rerecord
+	cd_run first "discA.iso discB.iso" $swaps --save-state "$CDMID=$cs/mid.state"
+	cd_run second "discA.iso discB.iso" $swaps --load-state "$CDMID=$cs/mid.state" --digests
+	cdres=$(python3 - "$cs" "$CDS1" "$CDMID" <<'PY'
+import struct, sys
+d, first, mid = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+def block(name):
+    try:
+        r = open("%s/%s.ram" % (d, name), "rb").read()
+    except OSError:
+        return None
+    if r[0x60c:0x610] != b"CDS1":
+        return None
+    marker, result, nr, ua, reads, n = struct.unpack_from("<BBHHHB", r, 0x600)
+    return r[0x610:0x610 + n].decode("latin-1"), nr, ua, reads
+def digests(name):
+    return [l.split()[2] for l in open("%s/%s.txt" % (d, name)) if l.startswith("frame ")]
+def stream(name):
+    for l in open("%s/%s.txt" % (d, name)):
+        if l.startswith("RESULT "):
+            return l.split("stream=")[1].split()[0]
+ram = lambda name: open("%s/%s.ram" % (d, name), "rb").read()
+w, n, o = block("swap"), block("noswap"), block("one")
+before = digests("swap")[:first] == digests("noswap")[:first] and len(digests("swap")) > first
+after = digests("swap")[first:] != digests("noswap")[first:]
+aba = w is not None and n is not None and w[0] == "ABA" and n[0] == "A" and w[1] == n[1] and w[2] == n[2] + 2
+one = o is not None and o[0] == "A" and ram("one") == ram("one-none") and digests("one") == digests("one-none")
+rr = ram("rerecord") == ram("swap") and stream("rerecord") == stream("swap")
+second = ram("second") == ram("swap") and digests("second") == digests("swap")[mid:]
+print("A-B-A %s read %s, NOT READY %s, UNIT ATTENTION %s, %s reads; without the swaps %s, %s, %s; "
+      "the frames before the first swap the same: %s; one CD: read %s, the presses change nothing: %s"
+      % ("ok" if aba and before and after and one else "bad", *(w or ("?",) * 4), *((n or ("?",) * 4)[:3]),
+         before, (o or ("?",))[0], one))
+print("STATES %s a state around every frame: %s; a state saved at frame %d, loaded by another process: %s"
+      % ("ok" if rr and second else "bad", rr, mid, second))
+PY
+) || true
+	aba=$(printf '%s\n' "$cdres" | sed -n 's/^A-B-A //p')
+	if [ "${aba%% *}" = ok ]; then
+		report PASS "CD Swap: A, then B, then A" "${aba#ok }"
+	else
+		report FAIL "CD Swap: A, then B, then A" "${aba:-no result} (see build/gate/cdswap)"
+	fi
+	st=$(printf '%s\n' "$cdres" | sed -n 's/^STATES //p')
+	if [ "${st%% *}" = ok ]; then
+		report PASS "CD Swap: through savestates" "${st#ok }"
+	else
+		report FAIL "CD Swap: through savestates" "${st:-no result} (see build/gate/cdswap)"
+	fi
+	# The engine: a project with the test floppy and both discs in the cdrom
+	# slot, and a movie pressing CD Swap at the same frames, played by
+	# chimera-run: the program read A, B, A, and System RAM is run-wbx's.
+	if [ -x "$run" ] && [ -f "$pkg" ]; then
+		cj="$cs/project"; mkdir -p "$cj"
+		cp "$cs/files/cdswap.img" "$cs/files/discA.iso" "$cs/files/discB.iso" "$cj/"
+		if python3 "$here/tests/make-project.py" "$pkg" "$cj/p.chimeraProject" "$CDF" \
+			--setting "machine=ga686bx - [Slot 1] Gigabyte GA-686BX" --setting "cpu=Pentium II/450" \
+			--setting "fpu=builtin" --setting "memSizeKB=16384" --setting "videoCard=v3_3000 - 3DFX Voodoo 3 3000" \
+			--setting "soundCard=none - None" --setting "hddController=ide - [IDE] Standard IDE" \
+			--setting "mouseType=2-button mouse (PS/2)" --setting "driveBType=None" --setting "videoSpeed=Fast VLB/PCI" \
+			--file "floppy_a=$cj/cdswap.img" --file "cdrom=$cj/discA.iso" --file "cdrom=$cj/discB.iso" \
+			--firmware "ga686bx_6BX.F2a=$roms/ga686bx/6BX.F2a" \
+			--firmware "voodoo3_3000_3k12sd.rom=$roms/voodoo3_3000/3k12sd.rom" \
+			--firmware "mda.rom=$roms/mda.rom" --press "$CDS1=$cdbtn" --press "$CDS2=$cdbtn" > "$cj/make.log" 2>&1 \
+		   && "$run" --project "$cj/p.chimeraProject" "$pkg" --files "$cj" \
+			--firmware "ga686bx_6BX.F2a=$roms/ga686bx/6BX.F2a" \
+			--firmware "voodoo3_3000_3k12sd.rom=$roms/voodoo3_3000/3k12sd.rom" \
+			--firmware "mda.rom=$roms/mda.rom" --frames "$CDF" --dump "System RAM=$cj/engine.ram" > "$cj/run.log" 2>&1; then
+			seen=$(python3 -c "import sys; r=open(sys.argv[1],'rb').read(); print(r[0x610:0x610+r[0x608]].decode('latin-1') if r[0x60c:0x610] == b'CDS1' else '?')" "$cj/engine.ram" 2>/dev/null || true)
+			if [ "$seen" = ABA ] && cmp -s "$cj/engine.ram" "$cs/swap.ram"; then
+				report PASS "CD Swap through the engine" "chimera-run --project: two CDs in the slot, a movie pressing CD Swap twice; read A, B, A; System RAM is run-wbx's"
+			else
+				report FAIL "CD Swap through the engine" "read '$seen'; System RAM run-wbx's: $(cmp -s "$cj/engine.ram" "$cs/swap.ram" && echo yes || echo no) (see build/gate/cdswap/project)"
+			fi
+		else
+			report FAIL "CD Swap through the engine" "$(tail -1 "$cj/make.log" "$cj/run.log" | tr '\n' ' ')"
+		fi
+	else
+		report SKIP "CD Swap through the engine" "no chimera-run"
+	fi
 fi
 
 # ------------------------------------------------------- 5. savestates

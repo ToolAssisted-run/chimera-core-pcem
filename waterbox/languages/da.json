@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-type",
 		"setting.voodootype.about": "Hvilket 3dfx-kort indstillingen Voodoo Graphics ovenfor tilføjer.",
 		"slot.cdrom": "Cd-rom'er",
-		"slot.cdrom.help": "Diske til cd-rom-drevet. PCem læser selve aftrykket, så en .cue-fil med sine sporfiler ved siden af virker. Den kræver en maskine med en cd-rom-controller. Indstillingerne for cd-rom vises, når en disk er angivet her.",
+		"slot.cdrom.help": "Diske til cd-rom-drevet. Op til 16 diske: den første er i drevet, når maskinen tændes, og knappen »CD Swap« sætter den næste i, i denne rækkefølge, og derefter den første igen. PCem læser selve aftrykket, så en .cue-fil med sine sporfiler ved siden af virker. Den kræver en maskine med en cd-rom-controller. Indstillingerne for cd-rom vises, når en disk er angivet her.",
 		"slot.floppy_a": "Disketter (drev A:)",
 		"slot.floppy_a.help": "Diskaftryk til drev A:. Det første ligger i drevet, når maskinen starter, og rækkefølgen her er den, de skiftes ind i. Selve drevet vælges med indstillingen Diskettedrev A. Dens standard er Auto, som vælger det drev, der passer til det aftryk, du giver her. Hvis du selv vælger et drev, skal du sørge for, at det passer. PCem nægter ikke en disk, drevet ikke kan læse helt. Det stopper hovedet ved drevets sidste spor, og maskinen får læsefejl.",
 		"slot.floppy_b": "Disketter (drev B:)",

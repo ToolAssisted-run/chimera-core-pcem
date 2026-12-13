@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo 型號",
 		"setting.voodootype.about": "上方的「Voodoo Graphics」設定會加入哪一張 3dfx 卡。",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "給 CD-ROM 光碟機使用的光碟。PCem 會自行讀取映像，因此旁邊附有軌道檔的 .cue 檔可以使用。它需要具備 CD-ROM 控制器的機器。在此給予光碟後，CD-ROM 設定才會出現。",
+		"slot.cdrom.help": "給 CD-ROM 光碟機使用的光碟。最多 16 張光碟：開機時第一張在光碟機中，「CD Swap」按鈕依此順序放入下一張，最後一張之後又回到第一張。PCem 會自行讀取映像，因此旁邊附有軌道檔的 .cue 檔可以使用。它需要具備 CD-ROM 控制器的機器。在此給予光碟後，CD-ROM 設定才會出現。",
 		"slot.floppy_a": "軟碟（A: 磁碟機）",
 		"slot.floppy_a.help": "A: 磁碟機的磁碟映像。機器啟動時，第一個已在磁碟機中，此處的順序即它們被換入的順序。磁碟機本身由「軟碟機 A」設定選擇，預設值為 Auto，它會選擇符合此處所給映像的磁碟機。若你自己選擇磁碟機，請確認它相符。PCem 不會拒絕磁碟機無法完整讀取的磁片，它會把磁頭停在磁碟機的最後一個磁軌，機器便會出現讀取錯誤。",
 		"slot.floppy_b": "軟碟（B: 磁碟機）",

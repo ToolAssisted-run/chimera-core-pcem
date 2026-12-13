@@ -9,6 +9,12 @@
  * usage: run-wbx <core.wbx> <workdir> <frames> [--digests] [--every N]
  *                [--mount-path name=hostpath] ...
  *
+ * For the CD Swap legs (and any leg that reads what the guest kept in its
+ * memory): --dump-ram <path> writes System RAM at the end; --save-state
+ * <frame>=<path> saves a state before that frame runs; --load-state
+ * <frame>=<path> starts from a state saved before that frame, in this other
+ * process; --rerecord saves a state and loads it back before every frame.
+ *
  * Every regular file in workdir is mounted under its own name, which is what
  * the engine does with a project's slots, settings and firmware.
  */
@@ -133,8 +139,9 @@ int main(int argc, char **argv)
         long shotFrame = -1, pressAt[32];
         int pressBtn[32], nPress = 0;
         long axisAt[16]; int axisIdx[16], axisVal[16], nAxis = 0;
-        int stateHash = 0;
-        const char *shotPath = NULL;
+        int stateHash = 0, rerecord = 0;
+        const char *shotPath = NULL, *dumpRam = NULL, *saveStatePath = NULL, *loadStatePath = NULL;
+        long saveStateAt = -1, loadStateAt = 0;
         mb_return r;
         mb_host *h;
         FILE *f;
@@ -193,6 +200,17 @@ int main(int argc, char **argv)
                         }
                 }
                 else if (!strcmp(argv[i], "--state-hash")) stateHash = 1;
+                else if (!strcmp(argv[i], "--rerecord")) rerecord = 1;
+                else if (!strcmp(argv[i], "--dump-ram") && i + 1 < argc) dumpRam = argv[++i];
+                else if ((!strcmp(argv[i], "--save-state") || !strcmp(argv[i], "--load-state")) && i + 1 < argc) {
+                        int save = !strcmp(argv[i], "--save-state");
+                        char *spec = argv[++i], *eq = strchr(spec, '=');
+                        if (eq) {
+                                *eq = 0;
+                                if (save) { saveStateAt = atol(spec); saveStatePath = eq + 1; }
+                                else { loadStateAt = atol(spec); loadStatePath = eq + 1; }
+                        }
+                }
                 else if (!strcmp(argv[i], "--shot") && i + 1 < argc) {
                         char *spec = argv[++i], *eq = strchr(spec, '=');
                         if (eq) { *eq = 0; shotFrame = atol(spec); shotPath = eq + 1; }
@@ -279,13 +297,52 @@ int main(int argc, char **argv)
                 double t0 = now_s(), wall;
                 membuf st = {0};
                 uint64_t afterSave = 0, afterLoad = 0, diskAtSave = 0;
+                uintptr_t stateLoaded = proc(h, "StateLoaded", 0);
 
-                for (n = 0; n < frames; n++) {
+                /* a state another process saved before frame loadStateAt */
+                if (loadStatePath) {
+                        membuf ld = {0};
+                        FILE *sf = fopen(loadStatePath, "rb");
+                        uint8_t chunk[65536];
+                        size_t got;
+                        if (!sf) { fprintf(stderr, "cannot open %s\n", loadStatePath); return 1; }
+                        while ((got = fread(chunk, 1, sizeof chunk, sf)) > 0)
+                                if (!mem_write((uintptr_t)&ld, chunk, got)) return 1;
+                        fclose(sf);
+                        wbx_load_state(h, mem_read, (uintptr_t)&ld, &r);
+                        die(&r, "load_state");
+                        if (stateLoaded) ((void (MB_GUEST_ABI *)(void))stateLoaded)();
+                        free(ld.p);
+                }
+
+                for (n = loadStatePath ? loadStateAt : 0; n < frames; n++) {
                         uint64_t dg;
                         int k;
                         for (k = 0; k < nPress; k++) {
                                 if (n == pressAt[k]) SetButton(pressBtn[k], 1);
                                 if (n == pressAt[k] + 8) SetButton(pressBtn[k], 0);
+                        }
+                        if (saveStatePath && n == saveStateAt) {
+                                membuf sv = {0};
+                                FILE *sf = fopen(saveStatePath, "wb");
+                                wbx_save_state(h, mem_write, (uintptr_t)&sv, &r);
+                                die(&r, "save_state");
+                                if (!sf || fwrite(sv.p, 1, sv.len, sf) != sv.len) {
+                                        fprintf(stderr, "cannot write %s\n", saveStatePath); return 1;
+                                }
+                                fclose(sf);
+                                free(sv.p);
+                        }
+                        /* a state saved and put straight back before every
+                         * frame: what Chimera's rewinding does all the time */
+                        if (rerecord) {
+                                membuf rr = {0};
+                                wbx_save_state(h, mem_write, (uintptr_t)&rr, &r);
+                                die(&r, "save_state");
+                                wbx_load_state(h, mem_read, (uintptr_t)&rr, &r);
+                                die(&r, "load_state");
+                                if (stateLoaded) ((void (MB_GUEST_ABI *)(void))stateLoaded)();
+                                free(rr.p);
                         }
                         for (k = 0; k < nAxis; k++)
                                 if (n >= axisAt[k]) SetAxis(axisIdx[k], axisVal[k]);
@@ -395,6 +452,20 @@ int main(int argc, char **argv)
                                (unsigned long long)diskLoaded,
                                (unsigned long long)afterSave,
                                (unsigned long long)afterLoad);
+                }
+
+                /* System RAM, for a leg that reads what the guest kept */
+                if (dumpRam) {
+                        typedef uintptr_t (MB_GUEST_ABI *ptrifn)(int32_t);
+                        ptrifn DomainPtr = (ptrifn)proc(h, "GetMemoryDomainPtr", 1);
+                        i64ifn DomainSize = (i64ifn)proc(h, "GetMemoryDomainSize", 1);
+                        const uint8_t *ram = (const uint8_t *)DomainPtr(0);
+                        int64_t sz = DomainSize(0);
+                        FILE *o = fopen(dumpRam, "wb");
+                        if (!o || !ram || sz <= 0 || fwrite(ram, 1, (size_t)sz, o) != (size_t)sz) {
+                                fprintf(stderr, "cannot write %s\n", dumpRam); return 4;
+                        }
+                        fclose(o);
                 }
 
                 /* The save-data export, through the WINDOW: there is no

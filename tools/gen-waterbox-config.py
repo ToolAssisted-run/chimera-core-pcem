@@ -241,6 +241,7 @@ MNEMONICS = {
     "Insert": "I", "Delete": "D", "Left Windows": "W", "Right Windows": "W", "Menu": "M",
     "Mouse Left": "l", "Mouse Right": "r", "Mouse Middle": "M", "Joystick 1 Button 1": "1",
     "Joystick 1 Button 2": "2", "Joystick 2 Button 1": "1", "Joystick 2 Button 2": "2",
+    "CD Swap": "C",
 }
 AXIS_HEADERS = {
     "Mouse X": "mX", "Mouse Y": "mY", "Mouse Position X": "MPX", "Mouse Position Y": "MPY",
@@ -753,7 +754,8 @@ def main():
         "input": {
             "name": "PC Keyboard, Mouse and Joysticks",
             "_comment":
-                "A 101/102-key PC keyboard, the mouse buttons and two gameport sticks. "
+                "A 101/102-key PC keyboard, the mouse buttons and two gameport sticks, "
+                "then CD Swap, which puts the next of the project's CDs in the drive. "
                 "Well past 64 buttons, so every button rides SetButton and the packed "
                 "mask is unioned with it. The order here is generated from "
                 "waterbox/pcem-input.c, which holds the scancode for each.",

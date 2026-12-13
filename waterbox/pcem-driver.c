@@ -112,6 +112,9 @@ extern char *joystick_get_name(int joystick);
 #include "cpu.h"
 #include "device.h"
 #include "model.h"
+#include "ide.h"
+#include "ide_atapi.h"
+#include "cdrom-image.h"
 
 /* PCem's per-device settings: each card's own options live in a [device name]
  * section of the .cfg, so the driver has to reach the DEVICE the settings
@@ -370,6 +373,14 @@ static void cfg_add(const char *fmt, ...)
         va_end(ap);
         if (n > 0) g_cfgLen += n;
 }
+
+/* The project's CDs (the cdrom slot holds up to 16), and the one in the
+ * drive. The first is in the drive at power-on, as when the slot held one;
+ * the CD Swap button puts in the next. Which one is in is ordinary memory, so
+ * a state puts its own disc back. */
+#define PCEM_MAX_CDS 16
+static char g_cdName[PCEM_MAX_CDS][256];
+static int g_cdCount, g_cdInserted, g_cdFitted;
 
 /* The engine mounts each project file under its own file name and hands the
  * guest a "slots" map of slot id -> names in swap order (project.cpp:1232).
@@ -803,16 +814,28 @@ static void compose_cfg(void)
 
         /* The CD-ROM. cdrom_drive 200 is "an image"; 0 is "no drive". Leaving
          * the channel set with no drive crashes PCem in callbackide (XP.md
-         * section 6), so the channel goes with the drive. */
+         * section 6), so the channel goes with the drive.
+         *
+         * The slot holds up to 16 discs. PCem is told only the first, so a
+         * project with one CD is the machine it was; the others are names
+         * until the CD Swap button puts them in (pcem_driver_cd_swap). */
         {
                 char want[32];
                 int fitted;
+                g_cdCount = 0;
+                g_cdInserted = 0;
+                while (g_cdCount < PCEM_MAX_CDS
+                       && wbx_slot_name(PCEM_SLOT_CDROM, g_cdCount, g_cdName[g_cdCount],
+                                        sizeof g_cdName[0])
+                       && g_cdName[g_cdCount][0])
+                        g_cdCount++;
                 fn = slot_file(PCEM_SLOT_CDROM, slot, sizeof slot);
                 drv_setting_str("cdDrive", "Auto", want, sizeof want);
                 if (!strcmp(want, "None"))       fitted = 0;
                 else if (!strcmp(want, "Fitted")) fitted = 1;
                 else                              fitted = fn != NULL;   /* Auto */
 
+                g_cdFitted = fitted;
                 if (fitted) {
                         cfg_add("cdrom_drive = 200\n");
                         if (fn) cfg_add("cdrom_path = %s\n", fn);
@@ -1042,6 +1065,32 @@ ECL_EXPORT int Init(void)
         if (!g_frameMs) g_frameMs = 1;
 
         return 1;
+}
+
+/* CD Swap: the next of the project's CDs goes in the drive, and after the
+ * last the first again, at the start of a frame. It is what PCem's own
+ * CD-ROM menu does when a person picks another image (wx-sdl2.c,
+ * IDM_CDROM_IMAGE): the drive's interface is told to stop (atapi->exit), the
+ * image is closed and the next one opened (image_open). Opening an image of
+ * another name marks the medium changed, so the drive answers the guest's
+ * next command that needs a disc with UNIT ATTENTION, "medium may have
+ * changed" (scsi_cd.c), which is what DOS's and Windows' CD drivers look
+ * for. The file that comes out is closed and the next one opened by name;
+ * the sandbox keeps open files and their positions in every state, so a
+ * state loaded later reads from the right file. With one CD, none, or no
+ * drive, it does nothing. */
+void pcem_driver_cd_swap(void)
+{
+        extern int cdrom_drive;
+        int next;
+
+        if (g_cdCount < 2 || !g_cdFitted || cdrom_drive != CDROM_IMAGE || !atapi)
+                return;
+        next = (g_cdInserted + 1) % g_cdCount;
+        atapi->exit();
+        image_close();
+        image_open(g_cdName[next]);
+        g_cdInserted = next;
 }
 
 ECL_EXPORT void SetButton(int32_t index, int32_t state)

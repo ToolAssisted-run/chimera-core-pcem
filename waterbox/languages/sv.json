@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-typ",
 		"setting.voodootype.about": "Vilket 3dfx-kort som inställningen Voodoo Graphics ovan lägger till.",
 		"slot.cdrom": "CD-ROM-skivor",
-		"slot.cdrom.help": "Skivor för CD-ROM-enheten. PCem läser avbildningen själv, så en .cue-fil med sina spårfiler bredvid fungerar. Det behöver en maskin med en CD-ROM-styrenhet. CD-ROM-inställningarna visas när en skiva har angetts här.",
+		"slot.cdrom.help": "Skivor för CD-ROM-enheten. Upp till 16 skivor: den första ligger i enheten när maskinen startar, och knappen ”CD Swap” lägger i nästa, i den här ordningen, och sedan den första igen. PCem läser avbildningen själv, så en .cue-fil med sina spårfiler bredvid fungerar. Det behöver en maskin med en CD-ROM-styrenhet. CD-ROM-inställningarna visas när en skiva har angetts här.",
 		"slot.floppy_a": "Disketter (enhet A:)",
 		"slot.floppy_a.help": "Diskavbildningar för enhet A:. Den första ligger i enheten när maskinen startar, och ordningen här är den ordning de byts in i. Enheten väljs med inställningen Diskettenhet A. Dess standard är Auto, som väljer den enhet som passar avbildningen du anger här. Om du väljer en enhet själv, se till att den stämmer. PCem vägrar inte en disk som enheten inte kan läsa helt. Den stoppar huvudet vid enhetens sista spår, och maskinen får läsfel.",
 		"slot.floppy_b": "Disketter (enhet B:)",

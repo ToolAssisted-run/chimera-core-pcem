@@ -8,6 +8,9 @@
  * SetButton for a wide controller. A PC keyboard is wide, so both are kept
  * and a frame is their union - neither channel can leave a key stuck down
  * for the other.
+ *
+ * The last button, CD Swap, is not a key: pressed, it puts the next of the
+ * project's CDs in the drive (pcem_driver_cd_swap, pcem-driver.c).
  */
 #include <string.h>
 
@@ -67,6 +70,10 @@ const pcem_button_t pcem_buttons[] = {
         { "Joystick 1 Button 2", 0 },
         { "Joystick 2 Button 1", 0 },
         { "Joystick 2 Button 2", 0 },
+        /* the last, so no other button moves; the 86Box core has the same
+         * button at the same place. The next of the project's CDs goes in
+         * the drive. */
+        { "CD Swap",       0 },
 };
 
 const int PCEM_BTN_COUNT = (int)(sizeof pcem_buttons / sizeof pcem_buttons[0]);
@@ -85,6 +92,9 @@ static int first_non_key(void)
 
 static unsigned char g_set[256];
 static unsigned char g_packed[256];
+/* whether CD Swap was held the frame before: a press changes the disc once,
+ * however long it is held. Ordinary memory, so a state carries it. */
+static unsigned char g_swapHeld;
 
 void pcem_driver_set_button(int index, int state)
 {
@@ -121,6 +131,15 @@ void pcem_driver_apply_input(void)
         if (g_set[base + 1] | g_packed[base + 1]) mb |= 2;
         if (g_set[base + 2] | g_packed[base + 2]) mb |= 4;
         mouse_buttons = mb;
+
+        /* CD Swap, at the start of the frame, on the press only */
+        {
+                int swap = PCEM_BTN_COUNT - 1;
+                int held = (g_set[swap] | g_packed[swap]) != 0;
+                if (held && !g_swapHeld)
+                        pcem_driver_cd_swap();
+                g_swapHeld = (unsigned char)held;
+        }
 }
 
 /* Where the position axes last pointed, in PIXELS, or -1 for "not yet". These

@@ -138,7 +138,7 @@
 		"setting.voodootype": "Tipus de Voodoo",
 		"setting.voodootype.about": "Quina targeta 3dfx afegeix la configuració Voodoo Graphics de dalt.",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "Discs per a la unitat de CD-ROM. PCem llegeix la imatge ella mateixa, de manera que un fitxer .cue amb els seus fitxers de pista al costat funciona. Necessita una màquina amb controladora de CD-ROM. Les configuracions de CD-ROM apareixen quan es dona un disc aquí.",
+		"slot.cdrom.help": "Discs per a la unitat de CD-ROM. Fins a 16 discos: el primer és a la unitat en engegar, i el botó «CD Swap» hi posa el següent, en aquest ordre, i després el primer de nou. PCem llegeix la imatge ella mateixa, de manera que un fitxer .cue amb els seus fitxers de pista al costat funciona. Necessita una màquina amb controladora de CD-ROM. Les configuracions de CD-ROM apareixen quan es dona un disc aquí.",
 		"slot.floppy_a": "Disquets (unitat A:)",
 		"slot.floppy_a.help": "Imatges de disquet per a la unitat A:. La primera és a la unitat quan s'engega la màquina, i l'ordre aquí és l'ordre en què s'intercanvien. La unitat en si es tria amb la configuració Unitat de disquet A. El seu valor per defecte és Auto, que tria la unitat que encaixa amb la imatge que doneu aquí. Si trieu una unitat vosaltres mateixos, assegureu-vos que encaixi. PCem no es nega a un disc que la unitat no pot llegir completament. Atura el capçal a l'última pista de la unitat, i la màquina rep errors de lectura.",
 		"slot.floppy_b": "Disquets (unitat B:)",

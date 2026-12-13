@@ -306,7 +306,13 @@ prove:
   next run, the overlay is sparse, the disk rewinds with a savestate, and the
   geometry settings;
 - the CPU Clock setting, measured by the guest;
-- a project's disk exported through the engine.
+- a project's disk exported through the engine;
+- CD Swap: two small discs made by `tests/cd-swap/make-iso.py` in the cdrom
+  slot, read by the test program `tests/cd-swap/cdswap.asm` from a floppy:
+  A, then B, then A, with one UNIT ATTENTION a swap; one CD and the presses
+  change nothing; the same through a savestate around every frame and one
+  loaded by another process, and through a project and a movie in
+  `chimera-run`.
 
 Some of those legs need more and report `SKIP` without it:
 
@@ -324,7 +330,8 @@ Some of those legs need more and report `SKIP` without it:
 machine. Set them, or expect those legs to skip.
 
 The ROM legs also use `cc`, `cpp`, `as` and `ld` (the disk probes are
-assembled by `tools/make-hdd-probe.sh`).
+assembled by `tools/make-hdd-probe.sh`), and `nasm` (the CD Swap test's
+floppy, `tests/cd-swap/build.sh`).
 
 ### Chimera's contract tests
 
@@ -346,7 +353,9 @@ provides:
   - floppy images for drive A: (`.img`, `.ima`, `.dsk`, `.fdi`, `.86f`,
     `.td0`, `.imd`), any number;
   - floppy images for drive B:, the same formats;
-  - CD-ROM images (`.iso`, or `.cue` with its tracks beside it);
+  - CD-ROM images (`.iso`, or `.cue` with its tracks beside it), up to 16:
+    the first is in the drive at power-on, and the CD Swap button puts in
+    the next;
   - a hard disk image (`.img`, `.hdd`, `.vhd`, `.hdi`), which seeds a writable
     drive C:;
   - a second hard disk image, drive D:.

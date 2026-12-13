@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo Type",
 		"setting.voodootype.about": "Which 3dfx card the Voodoo Graphics setting above adds.",
 		"slot.cdrom": "CD-ROMs",
-		"slot.cdrom.help": "Discs for the CD-ROM drive. PCem reads the image itself, so a .cue file with its track files beside it works. It needs a machine with a CD-ROM controller. The CD-ROM settings appear once a disc is given here.",
+		"slot.cdrom.help": "Discs for the CD-ROM drive. Up to 16 discs: the first is in the drive at power-on, and the CD Swap button puts in the next, in this order, then the first again. PCem reads the image itself, so a .cue file with its track files beside it works. It needs a machine with a CD-ROM controller. The CD-ROM settings appear once a disc is given here.",
 		"slot.floppy_a": "Floppy disks (drive A:)",
 		"slot.floppy_a.help": "Disk images for drive A:. The first is in the drive when the machine starts, and the order here is the order they are swapped in. The drive itself is chosen with the Floppy Drive A setting. Its default is Auto, which chooses the drive that fits the image you give here. If you choose a drive yourself, make sure it matches. PCem does not refuse a disk that the drive cannot read completely. It stops the head at the drive's last track, and the machine gets read errors.",
 		"slot.floppy_b": "Floppy disks (drive B:)",

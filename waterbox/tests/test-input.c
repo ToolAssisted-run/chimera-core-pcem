@@ -24,6 +24,7 @@
 /* what pcem-input.c needs from PCem, which a test does not have */
 unsigned char pcem_key[272];
 int mouse_buttons;
+void pcem_driver_cd_swap(void) {}
 
 static int failures;
 

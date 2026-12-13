@@ -138,7 +138,7 @@
 		"setting.voodootype": "Tipo de Voodoo",
 		"setting.voodootype.about": "Qué tarjeta 3dfx añade el ajuste Voodoo Graphics de arriba.",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "Discos para la unidad de CD-ROM. PCem lee la imagen por sí mismo, así que sirve un archivo .cue con sus archivos de pista junto a él. Necesita una máquina con controladora de CD-ROM. Los ajustes de CD-ROM aparecen cuando se da un disco aquí.",
+		"slot.cdrom.help": "Discos para la unidad de CD-ROM. Hasta 16 discos: el primero está en la unidad al encender, y el botón «CD Swap» pone el siguiente, en este orden, y luego otra vez el primero. PCem lee la imagen por sí mismo, así que sirve un archivo .cue con sus archivos de pista junto a él. Necesita una máquina con controladora de CD-ROM. Los ajustes de CD-ROM aparecen cuando se da un disco aquí.",
 		"slot.floppy_a": "Disquetes (unidad A:)",
 		"slot.floppy_a.help": "Imágenes de disco para la unidad A:. El primero está en la unidad al arrancar la máquina, y el orden de aquí es el orden en que se cambian. La unidad en sí se elige con el ajuste Unidad de disquetes A. Su valor predeterminado es Auto, que elige la unidad que encaja con la imagen que da aquí. Si elige una unidad usted mismo, asegúrese de que coincide. PCem no rechaza un disco que la unidad no pueda leer por completo. Detiene el cabezal en la última pista de la unidad, y la máquina recibe errores de lectura.",
 		"slot.floppy_b": "Disquetes (unidad B:)",

@@ -75,6 +75,8 @@ static inline int pcem_take_report(int *pending)
 }
 
 void pcem_driver_set_button(int index, int state);
+/* the CD Swap button's press (pcem-driver.c): the next of the project's CDs */
+void pcem_driver_cd_swap(void);
 void pcem_driver_set_packed(int index, int state);
 void pcem_driver_set_axis(int index, int value, int *dx, int *dy, int *dz,
                           int screenW, int screenH);

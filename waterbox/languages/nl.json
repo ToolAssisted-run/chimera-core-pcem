@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-type",
 		"setting.voodootype.about": "Welke 3dfx-kaart de instelling Voodoo Graphics hierboven toevoegt.",
 		"slot.cdrom": "Cd-roms",
-		"slot.cdrom.help": "Schijven voor de cd-romlezer. PCem leest het image zelf, dus een .cue-bestand met zijn sporenbestanden ernaast werkt. Het heeft een machine met een cd-romcontroller nodig. De instellingen voor de cd-romlezer verschijnen zodra hier een schijf is opgegeven.",
+		"slot.cdrom.help": "Schijven voor de cd-romlezer. Tot 16 schijven: de eerste zit bij het aanzetten in het station, en de knop 'CD Swap' plaatst de volgende, in deze volgorde, en daarna weer de eerste. PCem leest het image zelf, dus een .cue-bestand met zijn sporenbestanden ernaast werkt. Het heeft een machine met een cd-romcontroller nodig. De instellingen voor de cd-romlezer verschijnen zodra hier een schijf is opgegeven.",
 		"slot.floppy_a": "Diskettes (station A:)",
 		"slot.floppy_a.help": "Diskimages voor station A:. De eerste zit bij het starten van de machine in het station, en de volgorde hier is de volgorde waarin ze worden gewisseld. Het station zelf kiest u met de instelling Diskettestation A. De standaard is Auto, die het station kiest dat past bij het image dat u hier opgeeft. Als u zelf een station kiest, zorg dan dat het past. PCem weigert een diskette niet die het station niet helemaal kan lezen. Het stopt de kop op het laatste spoor van het station, en de machine krijgt leesfouten.",
 		"slot.floppy_b": "Diskettes (station B:)",

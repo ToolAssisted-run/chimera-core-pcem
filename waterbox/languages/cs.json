@@ -138,7 +138,7 @@
 		"setting.voodootype": "Typ Voodoo",
 		"setting.voodootype.about": "Která karta 3dfx přidá nastavení Voodoo Graphics výše.",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "Disky pro mechaniku CD-ROM. PCem čte obraz sám, takže funguje soubor .cue s vedlejšími soubory stop vedle něj. Potřebuje stroj s řadičem CD-ROM. Nastavení CD-ROM se objeví, když je zde zadán disk.",
+		"slot.cdrom.help": "Disky pro mechaniku CD-ROM. Až 16 disků: první je v mechanice po zapnutí a tlačítko „CD Swap“ vloží další, v tomto pořadí, a pak znovu první. PCem čte obraz sám, takže funguje soubor .cue s vedlejšími soubory stop vedle něj. Potřebuje stroj s řadičem CD-ROM. Nastavení CD-ROM se objeví, když je zde zadán disk.",
 		"slot.floppy_a": "Diskety (mechanika A:)",
 		"slot.floppy_a.help": "Obrazy disků pro mechaniku A:. První je v mechanice, když stroj startuje, a pořadí zde je pořadí, v jakém se vyměňují. Mechaniku samotnou volí nastavení Disketová mechanika A. Výchozí je 'Auto', které vybere mechaniku odpovídající obrazu zde zadanému. Pokud mechaniku volíte sami, ujistěte se, že sedí. PCem neodmítne disk, který mechanika nedokáže přečíst celý. Zastaví hlavu na poslední stopě mechaniky a stroj dostane chyby čtení.",
 		"slot.floppy_b": "Diskety (mechanika B:)",

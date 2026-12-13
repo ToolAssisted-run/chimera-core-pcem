@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo 类型",
 		"setting.voodootype.about": "上面的“Voodoo Graphics”设置所添加的是哪一款 3dfx 显卡。",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "放入 CD-ROM 驱动器的光盘。PCem 自己读取映像，因此旁边带有轨道文件的 .cue 文件可以使用。它需要带有 CD-ROM 控制器的机器。在此处给出光盘后，CD-ROM 设置才会出现。",
+		"slot.cdrom.help": "放入 CD-ROM 驱动器的光盘。最多 16 张光盘：开机时第一张在光驱中，“CD Swap”按钮按此顺序放入下一张，最后一张之后又回到第一张。PCem 自己读取映像，因此旁边带有轨道文件的 .cue 文件可以使用。它需要带有 CD-ROM 控制器的机器。在此处给出光盘后，CD-ROM 设置才会出现。",
 		"slot.floppy_a": "软盘（驱动器 A:）",
 		"slot.floppy_a.help": "驱动器 A: 的磁盘映像。机器启动时驱动器中是第一个，此处的顺序即它们被换入的顺序。驱动器本身由“软盘驱动器 A”设置选择。它的默认值为 Auto，会选择与你在此处给出的映像相符的驱动器。如果你自己选择驱动器，请确保它与映像相符。PCem 不会拒绝驱动器无法完整读取的磁盘。它会把磁头停在驱动器的最后一个磁道，机器则会遇到读取错误。",
 		"slot.floppy_b": "软盘（驱动器 B:）",

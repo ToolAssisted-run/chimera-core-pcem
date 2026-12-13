@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo türü",
 		"setting.voodootype.about": "Yukarıdaki Voodoo Graphics ayarının eklediği 3dfx kartı.",
 		"slot.cdrom": "CD-ROM'lar",
-		"slot.cdrom.help": "CD-ROM sürücüsü için diskler. PCem görüntüyü kendisi okur; bu yüzden yanında iz dosyaları olan bir .cue dosyası çalışır. Bir CD-ROM denetleyicisi olan bir makine gerektirir. CD-ROM ayarları, buraya bir disk verildiğinde görünür.",
+		"slot.cdrom.help": "CD-ROM sürücüsü için diskler. En fazla 16 disk: açılışta ilki sürücüdedir; CD Swap düğmesi sıradakini bu sırayla takar, sonuncudan sonra yeniden ilkini. PCem görüntüyü kendisi okur; bu yüzden yanında iz dosyaları olan bir .cue dosyası çalışır. Bir CD-ROM denetleyicisi olan bir makine gerektirir. CD-ROM ayarları, buraya bir disk verildiğinde görünür.",
 		"slot.floppy_a": "Disketler (A: sürücüsü)",
 		"slot.floppy_a.help": "A: sürücüsü için disk görüntüleri. İlki makine açıldığında sürücüdedir ve buradaki sıra, değiştirilme sırasıdır. Sürücünün kendisi Disket sürücüsü A ayarıyla seçilir. Varsayılanı Auto'dur; bu, buraya verdiğiniz görüntüye uyan sürücüyü seçer. Sürücüyü kendiniz seçerseniz uyduğundan emin olun. PCem, sürücünün tamamını okuyamayacağı bir diski reddetmez. Kafayı sürücünün son izinde durdurur ve makine okuma hataları alır.",
 		"slot.floppy_b": "Disketler (B: sürücüsü)",

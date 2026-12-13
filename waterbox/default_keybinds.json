@@ -5,7 +5,8 @@
     "does: the POSITION axes to the host pointer's window position and the",
     "RELATIVE axes to its movement, so either kind of input works out of the",
     "box, and the left button to the host's left button. The middle and right",
-    "buttons and the two gameport joysticks ship unbound, as they do there."
+    "buttons and the two gameport joysticks ship unbound, as they do there, and",
+    "so does CD Swap."
   ],
   "AllTrollers": {
     "PC Keyboard, Mouse and Joysticks": {
@@ -114,7 +115,8 @@
       "Menu": "Apps",
       "Mouse Left": "WMouse L",
       "Mouse Right": "",
-      "Mouse Middle": ""
+      "Mouse Middle": "",
+      "CD Swap": ""
     }
   },
   "AllTrollersAnalog": {

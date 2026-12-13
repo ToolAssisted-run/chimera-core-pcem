@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-tyyppi",
 		"setting.voodootype.about": "Mikä 3dfx-kortti yllä oleva Voodoo Graphics -asetus lisää.",
 		"slot.cdrom": "CD-ROM-levyt",
-		"slot.cdrom.help": "Levyt CD-ROM-asemalle. PCem lukee kuvan itse, joten .cue-tiedosto raitatiedostoineen vierellään toimii. Tarvitaan kone, jossa on CD-ROM-ohjain. CD-ROM-asetukset näkyvät, kun levy on annettu tässä.",
+		"slot.cdrom.help": "Levyt CD-ROM-asemalle. Enintään 16 levyä: ensimmäinen on asemassa käynnistettäessä, ja CD Swap -painike vaihtaa asemaan seuraavan, tässä järjestyksessä, ja sitten taas ensimmäisen. PCem lukee kuvan itse, joten .cue-tiedosto raitatiedostoineen vierellään toimii. Tarvitaan kone, jossa on CD-ROM-ohjain. CD-ROM-asetukset näkyvät, kun levy on annettu tässä.",
 		"slot.floppy_a": "Levykkeet (asema A:)",
 		"slot.floppy_a.help": "Levykuvat asemalle A:. Ensimmäinen on asemassa, kun kone käynnistyy, ja tässä oleva järjestys on se, jossa ne vaihdetaan. Asema valitaan itse Levykeasema A -asetuksella. Oletus on Auto, joka valitsee aseman, joka sopii tässä annettuun kuvaan. Jos valitset aseman itse, varmista, että se sopii. PCem ei kiellä levyä, jota asema ei pysty lukemaan kokonaan. Se pysäyttää pään aseman viimeiselle raidalle, ja kone saa lukuvirheitä.",
 		"slot.floppy_b": "Levykkeet (asema B:)",

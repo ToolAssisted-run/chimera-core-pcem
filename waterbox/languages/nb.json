@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-type",
 		"setting.voodootype.about": "Hvilket 3dfx-kort innstillingen Voodoo Graphics over legger til.",
 		"slot.cdrom": "CD-ROM-er",
-		"slot.cdrom.help": "Plater til CD-ROM-stasjonen. PCem leser bildet selv, så en .cue-fil med sine sporfiler ved siden av fungerer. Den trenger en maskin med en CD-ROM-kontroller. CD-ROM-innstillingene vises når en plate er gitt her.",
+		"slot.cdrom.help": "Plater til CD-ROM-stasjonen. Opptil 16 plater: den første er i stasjonen når maskinen slås på, og knappen «CD Swap» setter inn den neste, i denne rekkefølgen, og så den første igjen. PCem leser bildet selv, så en .cue-fil med sine sporfiler ved siden av fungerer. Den trenger en maskin med en CD-ROM-kontroller. CD-ROM-innstillingene vises når en plate er gitt her.",
 		"slot.floppy_a": "Disketter (stasjon A:)",
 		"slot.floppy_a.help": "Diskbilder for stasjon A:. Det første ligger i stasjonen når maskinen starter, og rekkefølgen her er den de byttes inn i. Stasjonen i seg selv velges med innstillingen Diskettstasjon A. Standarden er Auto, som velger stasjonen som passer til bildet du gir her. Hvis du velger en stasjon selv, må du sørge for at den passer. PCem nekter ikke en disk som stasjonen ikke kan lese helt. Den stopper hodet ved stasjonens siste spor, og maskinen får lesefeil.",
 		"slot.floppy_b": "Disketter (stasjon B:)",

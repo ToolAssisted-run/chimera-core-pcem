@@ -138,7 +138,7 @@
 		"setting.voodootype": "Loại Voodoo",
 		"setting.voodootype.about": "Card 3dfx nào mà cài đặt Voodoo Graphics ở trên thêm vào.",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "Đĩa cho ổ CD-ROM. PCem tự đọc ảnh, nên tệp .cue với các tệp track ở cạnh là được. Cần một máy có bộ điều khiển CD-ROM. Các cài đặt CD-ROM xuất hiện khi có đĩa được đưa vào đây.",
+		"slot.cdrom.help": "Đĩa cho ổ CD-ROM. Tối đa 16 đĩa: đĩa đầu tiên nằm trong ổ khi bật máy, và nút CD Swap đưa đĩa tiếp theo vào, theo thứ tự này, rồi lại đĩa đầu tiên. PCem tự đọc ảnh, nên tệp .cue với các tệp track ở cạnh là được. Cần một máy có bộ điều khiển CD-ROM. Các cài đặt CD-ROM xuất hiện khi có đĩa được đưa vào đây.",
 		"slot.floppy_a": "Đĩa mềm (ổ A:)",
 		"slot.floppy_a.help": "Ảnh đĩa cho ổ A:. Cái đầu tiên nằm trong ổ khi máy khởi động, và thứ tự ở đây là thứ tự chúng được hoán đổi vào. Chính ổ được chọn bằng cài đặt Ổ đĩa mềm A. Mặc định là Auto, chọn ổ phù hợp với ảnh bạn đưa ở đây. Nếu bạn tự chọn ổ, hãy chắc nó khớp. PCem không từ chối một đĩa mà ổ không đọc hết được. Nó dừng đầu đọc ở track cuối của ổ, và máy nhận lỗi đọc.",
 		"slot.floppy_b": "Đĩa mềm (ổ B:)",

@@ -26,6 +26,8 @@ downloads nothing; a user puts that file in Chimera's `cores` folder.
 - `tools/gen-*.py` - the generators. `tools/check-*.py` - the checkers the
   gate and the package script call. `tools/firmware-sha1.json` - ROM hashes,
   an input to generation.
+- `tests/cd-swap/` - the CD Swap test: its program (`cdswap.asm`, a boot
+  floppy) and the small discs it reads (`make-iso.py`), made by `build.sh`.
 - `tools/build.sh`, `tools/run.sh`, `tools/driver.c` and friends - the native
   measurement harness of the early milestones. Not part of the core build.
 - `docs/PLAN.md` - the design. Its firmware tables are read by the build.

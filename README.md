@@ -63,6 +63,10 @@ An IBM-PC-compatible Chimera core built on PCem.
   not the preset's. Time sync to the host clock is refused, and no preset pins
   a disk geometry. Gate 29/29, and the wizard itself was driven over this
   package once by hand to check the stand-in the gate uses. `docs/PRESETS.md`.
+- **Several CDs** (2026-12-13, Chimera issue 807). A project's CD-ROM slot
+  holds up to 16 discs; the first is in the drive at power-on, and the CD
+  Swap button (the last button, unbound by default) puts in the next one.
+  `docs/PLAN.md`, the log.
 - M2 (the machine, native) continues.
 
 ## Using it in Chimera

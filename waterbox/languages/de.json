@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo-Typ",
 		"setting.voodootype.about": "Welche 3dfx-Karte die oben genannte Einstellung Voodoo Graphics hinzufügt.",
 		"slot.cdrom": "CD-ROMs",
-		"slot.cdrom.help": "Discs für das CD-ROM-Laufwerk. PCem liest das Abbild selbst, daher funktioniert eine .cue-Datei mit ihren Spurdateien daneben. Es braucht eine Maschine mit CD-ROM-Controller. Die CD-ROM-Einstellungen erscheinen, sobald hier eine Disc angegeben ist.",
+		"slot.cdrom.help": "Discs für das CD-ROM-Laufwerk. Bis zu 16 Discs: Die erste liegt beim Einschalten im Laufwerk, und die Taste „CD Swap“ legt die nächste ein, in dieser Reihenfolge, danach wieder die erste. PCem liest das Abbild selbst, daher funktioniert eine .cue-Datei mit ihren Spurdateien daneben. Es braucht eine Maschine mit CD-ROM-Controller. Die CD-ROM-Einstellungen erscheinen, sobald hier eine Disc angegeben ist.",
 		"slot.floppy_a": "Disketten (Laufwerk A:)",
 		"slot.floppy_a.help": "Diskettenabbilder für Laufwerk A:. Das erste liegt beim Start der Maschine im Laufwerk, und die Reihenfolge hier ist die, in der sie gewechselt werden. Das Laufwerk selbst wird mit der Einstellung Diskettenlaufwerk A gewählt. Der Standard ist Auto, das das Laufwerk wählt, das zu dem hier angegebenen Abbild passt. Wählen Sie selbst ein Laufwerk, achten Sie darauf, dass es passt. PCem verweigert keine Diskette, die das Laufwerk nicht ganz lesen kann. Es bleibt auf der letzten Spur des Laufwerks stehen, und die Maschine bekommt Lesefehler.",
 		"slot.floppy_b": "Disketten (Laufwerk B:)",

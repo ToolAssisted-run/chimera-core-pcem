@@ -138,7 +138,7 @@
 		"setting.voodootype": "Typ Voodoo",
 		"setting.voodootype.about": "Która karta 3dfx jest dodawana przez ustawienie Voodoo Graphics wyżej.",
 		"slot.cdrom": "Płyty CD-ROM",
-		"slot.cdrom.help": "Płyty dla napędu CD-ROM. PCem sam czyta obraz, więc plik .cue z plikami ścieżek obok działa. Potrzebna jest maszyna z kontrolerem CD-ROM. Ustawienia CD-ROM pojawiają się, gdy tu podano płytę.",
+		"slot.cdrom.help": "Płyty dla napędu CD-ROM. Do 16 płyt: pierwsza jest w napędzie po włączeniu, a przycisk „CD Swap” wkłada następną, w tej kolejności, a potem znowu pierwszą. PCem sam czyta obraz, więc plik .cue z plikami ścieżek obok działa. Potrzebna jest maszyna z kontrolerem CD-ROM. Ustawienia CD-ROM pojawiają się, gdy tu podano płytę.",
 		"slot.floppy_a": "Dyskietki (stacja A:)",
 		"slot.floppy_a.help": "Obrazy dyskietek dla stacji A:. Pierwsza jest w stacji, gdy maszyna startuje, a kolejność tutaj to kolejność, w jakiej są wymieniane. Samą stację wybiera się ustawieniem Stacja dyskietek A. Jego domyślna wartość to Auto, która wybiera stację pasującą do podanego tu obrazu. Jeśli wybierasz stację sam, upewnij się, że pasuje. PCem nie odrzuca dyskietki, której stacja nie może odczytać w całości. Zatrzymuje głowicę na ostatniej ścieżce stacji, a maszyna dostaje błędy odczytu.",
 		"slot.floppy_b": "Dyskietki (stacja B:)",

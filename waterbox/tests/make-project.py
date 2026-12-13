@@ -11,7 +11,10 @@ every other leg. This writes the project that makes it visible.
 
 usage: make-project.py <package> <out.chimeraProject> <frames>
                        [--setting k=v]... [--file slot=path]...
-                       [--firmware id=path]...
+                       [--firmware id=path]... [--press frame=button]...
+
+--press holds a button (its index in the declaration) for eight frames from
+that frame, as run-wbx's --press does: the CD Swap leg's movie.
 """
 
 import hashlib
@@ -50,7 +53,7 @@ def main():
         print(__doc__, file=sys.stderr)
         return 2
     package, out, frames = args[0], args[1], int(args[2])
-    over, files_in, firmware_in = {}, [], []
+    over, files_in, firmware_in, presses = {}, [], [], []
     i = 3
     while i < len(args):
         if args[i] == "--setting":
@@ -64,6 +67,10 @@ def main():
         elif args[i] == "--firmware":
             fid, _, path = args[i + 1].partition("=")
             firmware_in.append((fid, path))
+            i += 2
+        elif args[i] == "--press":
+            at, _, button = args[i + 1].partition("=")
+            presses.append((int(at), int(button)))
             i += 2
         else:
             print(f"unknown argument {args[i]!r}", file=sys.stderr)
@@ -102,7 +109,19 @@ def main():
             row += "."
             key += b + "|"
     row += "|"
-    log = "[Input]\nLogKey:" + key + "\n" + "\n".join([row] * frames) + "\n[/Input]\n"
+    rows = [row] * frames
+    if presses:
+        # where each button's character is in a row: after the axes' columns
+        # and the buttons before it (one group: this controller has no players)
+        assert groups == 1
+        first = 1 + 6 * len(axes)
+        marks = inputs.get("mnemonics") or {}
+        for at, button in presses:
+            col = first + button
+            for f in range(at, min(at + 8, frames)):
+                r = rows[f]
+                rows[f] = r[:col] + marks.get(buttons[button], "x") + r[col + 1:]
+    log = "[Input]\nLogKey:" + key + "\n" + "\n".join(rows) + "\n[/Input]\n"
 
     def sha1(path):
         h = hashlib.sha1()

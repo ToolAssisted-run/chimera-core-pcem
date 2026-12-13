@@ -138,7 +138,7 @@
 		"setting.voodootype": "Type de Voodoo",
 		"setting.voodootype.about": "Quelle carte 3dfx le réglage Voodoo Graphics ci-dessus ajoute.",
 		"slot.cdrom": "CD-ROM",
-		"slot.cdrom.help": "Les disques pour le lecteur de CD-ROM. PCem lit l'image lui-même, si bien qu'un fichier .cue accompagné de ses fichiers de pistes à côté fonctionne. Il faut une machine dotée d'un contrôleur de CD-ROM. Les réglages du CD-ROM apparaissent dès qu'un disque est donné ici.",
+		"slot.cdrom.help": "Les disques pour le lecteur de CD-ROM. Jusqu'à 16 disques : le premier est dans le lecteur à la mise sous tension, et le bouton « CD Swap » met le suivant, dans cet ordre, puis de nouveau le premier. PCem lit l'image lui-même, si bien qu'un fichier .cue accompagné de ses fichiers de pistes à côté fonctionne. Il faut une machine dotée d'un contrôleur de CD-ROM. Les réglages du CD-ROM apparaissent dès qu'un disque est donné ici.",
 		"slot.floppy_a": "Disquettes (lecteur A:)",
 		"slot.floppy_a.help": "Les images de disquettes pour le lecteur A:. La première est dans le lecteur au démarrage de la machine, et l'ordre indiqué ici est celui dans lequel elles sont échangées. Le lecteur lui-même se choisit avec le réglage Lecteur de disquettes A. Sa valeur par défaut est Auto, qui choisit le lecteur qui convient à l'image donnée ici. Si vous choisissez vous-même un lecteur, assurez-vous qu'il correspond. PCem n'refuse pas une disquette que le lecteur ne peut pas lire entièrement : il arrête la tête sur la dernière piste du lecteur, et la machine reçoit des erreurs de lecture.",
 		"slot.floppy_b": "Disquettes (lecteur B:)",

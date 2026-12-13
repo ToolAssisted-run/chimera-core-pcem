@@ -1760,3 +1760,111 @@ screen fills in as it runs, and compare the states at frames 300, 450 and
 600 stored drawn and not drawn (`chimera-run --check-turbo-states`, about 3
 seconds). Before the change it named `g_renderEnabled`; with the change
 undone on purpose it failed again, naming it.
+
+## 2026-12-13: several CDs and a CD Swap button (Chimera issue 807)
+
+Only a project's first CD image was used, so a game on two or more CDs
+could not be installed the normal way. The owner decided on 2026-12-13 to build it as the
+86Box core did for Chimera issue 789 (its docs/PLAN.md, "Several CDs and a CD
+Swap button") (user-decided, 2026-12-13):
+
+- **The `cdrom` slot takes up to 16 images.** It took any number before,
+  but only the first was ever used; the first is still the one in the drive
+  at power-on.
+- **A new button, CD Swap**, the last of the controller (button 110, after
+  the second gameport stick's buttons, at the same place as in the 86Box
+  core, so no other button moves; its letter in a movie is C; unbound by
+  default). A press puts the next image in the drive, and after the last the
+  first again. It changes the disc once, at the start of the frame, however
+  long it is held. With one CD, or none, or no CD drive, it does nothing.
+- **The guest is told as PCem tells it.** The swap is what PCem's own
+  CD-ROM menu does when a person picks another image (`wx-sdl2.c`,
+  `IDM_CDROM_IMAGE`): `atapi->exit()`, `image_close()`, `image_open()` with
+  the next file. `image_open` marks the medium changed when the name is not
+  the one before, and PCem's ATAPI drive (`scsi_cd.c`) then answers the
+  guest's next command that needs a disc UNIT ATTENTION ("medium may have
+  changed"). Unlike 86Box's drive, PCem's never answers NOT READY in
+  between: the new disc is there at once.
+- **Which disc is in is machine memory** (`g_cdInserted` in
+  `pcem-driver.c`), so a savestate puts its own disc back. miniBox keeps the
+  open files and their positions in every state, so a state loaded later
+  reads from the right file.
+- **A project with one CD or none keeps its exact machine**: PCem is given
+  the same configuration as before (only the first disc); the other discs
+  are names until the button is pressed.
+
+What changed: `file_slots.json` (`cdrom` up to 16), `pcem-input.c` (the
+button), `pcem-driver.c` (the names and `pcem_driver_cd_swap`),
+`default_keybinds.json` (CD Swap unbound), `tools/gen-waterbox-config.py`
+(its letter, and the input's comment), the CD slot's help text in all 26
+languages (the 86Box core's sentence). For the tests: `run-wbx.c` gained
+`--rerecord`, `--dump-ram`, `--save-state <frame>=<path>` and
+`--load-state <frame>=<path>`; `waterbox/tests/make-project.py` gained
+`--press <frame>=<button>`; and the test script's movies now have as many
+buttons as the declaration (they had 110 written in).
+
+The test program `tests/cd-swap/cdswap.asm` is the 86Box core's, moved to
+the drive this core has (the secondary IDE channel's master, ports 170h-177h,
+16-bit transfers, the channel's interrupt off). It is 8086 code on a 360 KB
+boot floppy. Every eight BIOS ticks it asks the drive TEST UNIT READY; on an
+error, REQUEST SENSE, counting NOT READY and UNIT ATTENTION; when the drive is
+ready, the volume descriptor, the root directory and MARKER.TXT. It keeps what
+it found at 0000:0600 ("CDS1" at 060Ch). The two discs come from
+`tests/cd-swap/make-iso.py` (the 86Box core's, from the QEMU core), all made
+by `tests/cd-swap/build.sh`. On the gate's GA-686BX with a Pentium II/450 the
+program starts between frames 2200 and 2600 (it had read the disc 6 times by
+frame 2600, 15 times by 3000).
+
+New legs of the test script (they need the ROM set, like every leg that runs
+a machine):
+
+- "CD Swap: A, then B, then A": both discs in the slot, CD Swap at frames
+  2800 and 3200 of 3600. The program read A, then B, then A (26 reads),
+  with UNIT ATTENTION 3 against 1 without the swaps (the 1 is the disc in
+  the drive at power-on) and NOT READY 0 in both; the frames before the
+  first swap are the run without them, and the frames after differ. With
+  one CD the same presses change nothing: every frame and the memory are
+  the run without them.
+- "CD Swap: through savestates": a state saved and loaded before every
+  frame, and a state saved at frame 3000 (between the swaps) and loaded by
+  another process, give the straight run's frames, digest stream and
+  memory.
+- "CD Swap through the engine": a project made by
+  `waterbox/tests/make-project.py` with the floppy, both discs and a movie
+  pressing CD Swap at the same frames, played by `chimera-run`: the
+  program read A, B, A, and System RAM is the sandbox runner's.
+
+**Broken on purpose, once each** (only the build and the three new legs
+run): with the button doing nothing, "A, then B, then A" (the program read
+only A, UNIT ATTENTION 1) and "through the engine" (read A) failed; with
+which disc is in kept in memory no state holds (miniBox's invisible memory),
+"through savestates" failed on the state loaded by another process, while
+the state saved and loaded before every frame, in one process, still
+passed, which is what that part cannot see. Under each break the other legs
+passed, and all three passed again with the code put back.
+
+**Existing projects keep their machine.** The published code (main,
+`4b7e34b`) and this one, run by the same harness: the test script's machine
+(AWE32, 256 MiB) at its BIOS screen, 1500 frames, and the CD test program
+with one CD, 3600 frames: every frame's digest and the memory at the end
+the same, and PCem's configuration for the one-CD project the same text. A
+movie made with the published package (110 buttons, 3600 frames, the
+one-CD project) plays with the new one (111) through `chimera-run
+--allow-core-mismatch` with the same System RAM at the end as the published
+package gives.
+
+Test results, against Chimera main `414da0c9`, with the owner's PCem ROM
+set: the test script 39 passed, 0 failed, 3 skipped (the ROM collection
+scan, Alley Cat and the Windows XP image: those files are not on this
+machine, so those legs did not run). The free PC legs ran, with the 8088
+BIOS built from the commit `tests/free-bios/8088_bios.ref` names; their
+Turbo check plays one of the movies that now take their button count from
+the declaration. Chimera's contract tests (`test-packages`, on this package
+and the QEMU one) 29 passed, 0 failed.
+
+**Not tried.** A real CD driver (DOS's MSCDEX with a driver, Windows) and
+a real game on several CDs: no such disc was used, so that DOS and Windows
+notice the change rests on PCem's drive answering as PCem's own CD-ROM menu
+makes it answer. A swap during CD audio, cue sheets in the swap (the same
+code path; only ISOs were swapped), and machines other than the GA-686BX
+were not tried either.

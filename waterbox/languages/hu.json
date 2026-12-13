@@ -138,7 +138,7 @@
 		"setting.voodootype": "Voodoo típusa",
 		"setting.voodootype.about": "Melyik 3dfx-kártyát adja hozzá a fenti Voodoo Graphics beállítás.",
 		"slot.cdrom": "CD-ROM-ok",
-		"slot.cdrom.help": "Lemezek a CD-ROM-meghajtóhoz. A PCem maga olvassa a képet, ezért egy .cue fájl a mellette lévő sávfájlokkal együtt működik. CD-ROM-vezérlővel rendelkező gép kell hozzá. A CD-ROM beállítások akkor jelennek meg, ha itt lemez van megadva.",
+		"slot.cdrom.help": "Lemezek a CD-ROM-meghajtóhoz. Legfeljebb 16 lemez: bekapcsoláskor az első van a meghajtóban, a CD Swap gomb pedig a következőt teszi be, ebben a sorrendben, majd ismét az elsőt. A PCem maga olvassa a képet, ezért egy .cue fájl a mellette lévő sávfájlokkal együtt működik. CD-ROM-vezérlővel rendelkező gép kell hozzá. A CD-ROM beállítások akkor jelennek meg, ha itt lemez van megadva.",
 		"slot.floppy_a": "Hajlékonylemezek (A: meghajtó)",
 		"slot.floppy_a.help": "Lemezképek az A: meghajtóhoz. Az első a meghajtóban van, amikor a gép elindul, és az itteni sorrend az a sorrend, ahogyan behelyezik őket. A meghajtót maga a Hajlékonylemez-meghajtó A beállítással választod ki. Alapértéke az Auto, amely az itt megadott képhez illő meghajtót választja. Ha magad választasz meghajtót, figyelj rá, hogy illjen. A PCem nem utasít el egy lemezt, amelyet a meghajtó nem tud teljesen olvasni. Megállítja a fejet a meghajtó utolsó sávján, és a gép olvasási hibákat kap.",
 		"slot.floppy_b": "Hajlékonylemezek (B: meghajtó)",

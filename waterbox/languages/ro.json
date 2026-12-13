@@ -138,7 +138,7 @@
 		"setting.voodootype": "Tip Voodoo",
 		"setting.voodootype.about": "Ce card 3dfx adaugă setarea Voodoo Graphics de mai sus.",
 		"slot.cdrom": "CD-ROM-uri",
-		"slot.cdrom.help": "Discuri pentru unitatea CD-ROM. PCem citește singură imaginea, deci un fișier .cue cu fișierele sale de pistă alături funcționează. Are nevoie de un aparat cu controler CD-ROM. Setările CD-ROM apar după ce se dă aici un disc.",
+		"slot.cdrom.help": "Discuri pentru unitatea CD-ROM. Până la 16 discuri: primul este în unitate la pornire, iar butonul „CD Swap” îl pune pe următorul, în această ordine, apoi din nou pe primul. PCem citește singură imaginea, deci un fișier .cue cu fișierele sale de pistă alături funcționează. Are nevoie de un aparat cu controler CD-ROM. Setările CD-ROM apar după ce se dă aici un disc.",
 		"slot.floppy_a": "Dischete (unitatea A:)",
 		"slot.floppy_a.help": "Imagini de disc pentru unitatea A:. Prima se află în unitate când pornește aparatul, iar ordinea de aici este ordinea în care sunt schimbate. Unitatea în sine se alege cu setarea Unitatea floppy A. Implicitul este Auto, care alege unitatea potrivită imaginii date aici. Dacă alegeți singuri o unitate, asigurați-vă că se potrivește. PCem nu refuză un disc pe care unitatea nu îl poate citi complet. Oprește capul la ultima pistă a unității, iar aparatul primește erori de citire.",
 		"slot.floppy_b": "Dischete (unitatea B:)",
