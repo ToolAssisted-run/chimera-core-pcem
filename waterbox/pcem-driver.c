@@ -112,6 +112,8 @@ extern char *joystick_get_name(int joystick);
 #include "cpu.h"
 #include "device.h"
 #include "model.h"
+#include "rtc.h"
+#include "rtc_tc8521.h"
 #include "ide.h"
 #include "ide_atapi.h"
 #include "cdrom-image.h"
@@ -964,6 +966,87 @@ static void apply_cmos(const char *videoCard)
         nvrram[0x2f] = (uint8_t)(sum & 0xff);
 }
 
+/* Break seconds since 1970-01-01 00:00:00 UTC into civil date and time.
+ * Clamped to 1970..2099 so the two-digit year and century fit BCD cleanly. */
+static void civil_from_epoch(int64_t secs, int *year, int *mon, int *day,
+                             int *wday, int *hour, int *min, int *sec)
+{
+        int64_t days, rem, z, era, doe, yoe, doy, mp;
+
+        if (secs < 0) secs = 0;
+        if (secs > 4102444799LL) secs = 4102444799LL;
+
+        days = secs / 86400;
+        rem  = secs % 86400;
+        *hour = (int)(rem / 3600);
+        *min  = (int)((rem % 3600) / 60);
+        *sec  = (int)(rem % 60);
+        *wday = (int)((days + 4) % 7); /* 1970-01-01 was Thursday (4) */
+
+        z   = days + 719468;
+        era = z / 146097;
+        doe = z - era * 146097;
+        yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        mp  = (5 * doy + 2) / 153;
+        *day  = (int)(doy - (153 * mp + 2) / 5 + 1);
+        *mon  = (int)(mp + (mp < 10 ? 3 : -9));
+        *year = (int)(yoe + era * 400 + (*mon <= 2 ? 1 : 0));
+}
+
+/* Seed the CMOS real-time clock from clockStart (seconds since 1970 UTC,
+ * default 2002-01-01 00:00:00 so Windows XP installs without "Invalid System
+ * Time"). Replaces the early return in loadnvr() when no .nvr exists, which
+ * left internal_clock zeroed and diagnostic byte 0x0e at 0xff so BIOSes reset
+ * the clock to their compiled-in fallback year (1998 on ga686bx). */
+static void apply_rtc_clock(void)
+{
+        int64_t secs = wbx_setting_long("clockStart", 1009843200LL);
+        int year, mon, day, wday, hour, min, sec;
+        extern int model;
+        const char *mname = models[model].internal_name;
+
+        civil_from_epoch(secs, &year, &mon, &day, &wday, &hour, &min, &sec);
+
+        if (mname && (!strcmp(mname, "t1000") || !strcmp(mname, "t1200"))) {
+                int y = year >= 1980 ? year - 1980 : 0;
+                nvrram[TC8521_24HR]     = 1;
+                nvrram[TC8521_SECOND1]  = (uint8_t)(sec % 10);
+                nvrram[TC8521_SECOND10] = (uint8_t)(sec / 10);
+                nvrram[TC8521_MINUTE1]  = (uint8_t)(min % 10);
+                nvrram[TC8521_MINUTE10] = (uint8_t)(min / 10);
+                nvrram[TC8521_HOUR1]    = (uint8_t)(hour % 10);
+                nvrram[TC8521_HOUR10]   = (uint8_t)(hour / 10);
+                nvrram[TC8521_WEEKDAY]  = (uint8_t)wday;
+                nvrram[TC8521_DAY1]     = (uint8_t)(day % 10);
+                nvrram[TC8521_DAY10]    = (uint8_t)(day / 10);
+                nvrram[TC8521_MONTH1]   = (uint8_t)(mon % 10);
+                nvrram[TC8521_MONTH10]  = (uint8_t)(mon / 10);
+                nvrram[TC8521_YEAR1]    = (uint8_t)(y % 10);
+                nvrram[TC8521_YEAR10]   = (uint8_t)((y % 100) / 10);
+                tc8521_internal_set_nvrram(nvrram);
+                return;
+        }
+
+        if (!(models[model].flags & MODEL_AT) || nvrmask < 63) return;
+
+        nvrram[RTC_REGA]    = 0x26;
+        nvrram[RTC_REGB]    = RTC_2412;
+        nvrram[RTC_REGC]    = 0x00;
+        nvrram[RTC_REGD]    = RTC_VRT;
+        if (nvrram[0x0e] == 0xff)
+                nvrram[0x0e] = 0x00;
+        nvrram[RTC_SECONDS] = (uint8_t)BCD(sec);
+        nvrram[RTC_MINUTES] = (uint8_t)BCD(min);
+        nvrram[RTC_HOURS]   = (uint8_t)BCD(hour);
+        nvrram[RTC_DOW]     = (uint8_t)BCD(wday + 1);
+        nvrram[RTC_DOM]     = (uint8_t)BCD(day);
+        nvrram[RTC_MONTH]   = (uint8_t)BCD(mon);
+        nvrram[RTC_YEAR]    = (uint8_t)BCD(year % 100);
+        nvrram[RTC_CENTURY] = (uint8_t)BCD(year / 100);
+        time_internal_set_nvrram(nvrram);
+}
+
 /* ------------------------------------------------------------ the ABI */
 
 ECL_EXPORT const char *GetLoadError(void) { return g_loadError; }
@@ -1054,6 +1137,7 @@ ECL_EXPORT int Init(void)
         resetpchard();
         /* after resetpchard, because loadnvr() runs inside it */
         apply_cmos(setting_bare("videoCard", "vga", buf, sizeof buf));
+        apply_rtc_clock();
         sound_init();
         fullspeed();
 

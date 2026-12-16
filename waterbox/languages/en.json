@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Which drive model the machine reports that it has.",
 		"setting.cdspeed": "CD-ROM Speed",
 		"setting.cdspeed.about": "The drive's speed multiplier. It changes how long a read takes, so it is part of the machine.",
+		"setting.clockstart": "Clock at start",
+		"setting.clockstart.about": "The date and time (UTC) on the machine's clock when it is switched on. It never comes from your computer. It is part of the machine, so a movie needs the same value.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "The processor, by name. The list has every processor PCem knows. Each machine accepts only some of them. One that the machine does not accept is refused when the project loads, with a list of those it does accept. The manufacturer follows from the name, so there is nothing else to choose.",
 		"setting.cpuclockmhz": "CPU Clock (MHz)",

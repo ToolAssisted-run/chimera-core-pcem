@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Welches Laufwerksmodell die Maschine meldet, dass sie hat.",
 		"setting.cdspeed": "CD-ROM-Geschwindigkeit",
 		"setting.cdspeed.about": "Der Geschwindigkeitsfaktor des Laufwerks. Er ändert, wie lange ein Lesevorgang dauert, daher gehört er zur Maschine.",
+		"setting.clockstart": "Uhr beim Start",
+		"setting.clockstart.about": "Datum und Uhrzeit (UTC) auf der Uhr der Maschine, wenn sie eingeschaltet wird. Sie kommen nie von Ihrem Computer. Es gehört zur Maschine, also braucht ein Film denselben Wert.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Der Prozessor nach Namen. Die Liste enthält jeden Prozessor, den PCem kennt. Jede Maschine nimmt nur einige davon. Einer, den die Maschine nicht nimmt, wird beim Laden des Projekts abgelehnt, zusammen mit einer Liste derer, die sie nimmt. Der Hersteller ergibt sich aus dem Namen, es gibt also nichts weiter zu wählen.",
 		"setting.cpuclockmhz": "CPU-Takt (MHz)",

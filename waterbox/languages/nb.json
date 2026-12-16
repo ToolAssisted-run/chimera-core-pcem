@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Hvilken stasjonsmodell maskinen oppgir at den har.",
 		"setting.cdspeed": "CD-ROM-hastighet",
 		"setting.cdspeed.about": "Stasjonens hastighetsmultiplikator. Den endrer hvor lang tid en lesing tar, så den er en del av maskinen.",
+		"setting.clockstart": "Klokke ved start",
+		"setting.clockstart.about": "Dato og klokkeslett (UTC) på maskinens klokke når den slås på. De kommer aldri fra datamaskinen din. Den er en del av maskinen, så en film trenger den samme verdien.",
 		"setting.cpu": "Prosessor",
 		"setting.cpu.about": "Prosessoren, med navn. Listen har alle prosessorene PCem kjenner. Hver maskin tar bare imot noen av dem. En som maskinen ikke tar imot, avvises når prosjektet lastes, med en liste over dem den tar imot. Produsenten følger av navnet, så det er ingenting annet å velge.",
 		"setting.cpuclockmhz": "CPU-klokke (MHz)",

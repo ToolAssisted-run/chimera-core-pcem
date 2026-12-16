@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Jaki model napędu maszyna zgłasza jako zainstalowany.",
 		"setting.cdspeed": "Prędkość napędu CD-ROM",
 		"setting.cdspeed.about": "Mnożnik prędkości napędu. Zmienia, jak długo trwa odczyt, więc jest częścią maszyny.",
+		"setting.clockstart": "Zegar przy starcie",
+		"setting.clockstart.about": "Data i godzina (UTC) na zegarze maszyny w chwili jej włączenia. Nigdy nie pochodzą z twojego komputera. To część maszyny, więc film potrzebuje tej samej wartości.",
 		"setting.cpu": "Procesor",
 		"setting.cpu.about": "Procesor, po nazwie. Lista zawiera każdy procesor, jaki zna PCem. Każda maszyna przyjmuje tylko niektóre z nich. Procesor, którego maszyna nie przyjmuje, zostaje odrzucony przy wczytaniu projektu, z listą tych, które przyjmuje. Producent wynika z nazwy, więc nie ma nic innego do wyboru.",
 		"setting.cpuclockmhz": "Zegar CPU (MHz)",

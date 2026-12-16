@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "機器回報自己具有哪一種光碟機型號。",
 		"setting.cdspeed": "CD-ROM 速度",
 		"setting.cdspeed.about": "光碟機的速度倍數。它會改變讀取所需的時間，因此屬於機器的一部分。",
+		"setting.clockstart": "啟動時的時鐘",
+		"setting.clockstart.about": "機器開機時其時鐘上的日期和時間（UTC）。它們從不來自你的電腦。它是機器的一部分，所以錄像需要相同的值。",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "處理器，以名稱指定。清單包含 PCem 所知道的每一款處理器。每台機器只接受其中一部分。機器不接受的處理器會在專案載入時被拒絕，並附上它所接受的處理器清單。製造商由名稱決定，因此沒有其他需要選擇的項目。",
 		"setting.cpuclockmhz": "CPU 時脈（MHz）",

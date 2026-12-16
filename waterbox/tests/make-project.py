@@ -135,12 +135,22 @@ def main():
 
     # Every declared setting gets a value, because that is what the frontend
     # does; a setting the project leaves out is a setting the core never sees.
+    by_name = {d["name"]: d for d in cfg.get("settings", []) if "name" in d}
     settings = {}
     for decl in cfg.get("settings", []):
         name = decl["name"]
         if decl.get("default") is not None:
             settings[name] = decl["default"]
-    settings.update(over)
+    for k, v in over.items():
+        kind = (by_name.get(k) or {}).get("type", "")
+        if kind in ("int", "uint", "long", "ulong", "datetime"):
+            settings[k] = int(v)
+        elif kind == "bool":
+            settings[k] = v.lower() in ("true", "1", "yes")
+        elif kind == "float":
+            settings[k] = float(v)
+        else:
+            settings[k] = v
 
     project = {
         "id": "pcemhddgate00000"[:16],

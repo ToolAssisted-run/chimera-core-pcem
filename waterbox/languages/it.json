@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Quale modello di unità la macchina dichiara di avere.",
 		"setting.cdspeed": "Velocità del CD-ROM",
 		"setting.cdspeed.about": "Il moltiplicatore di velocità dell'unità. Cambia quanto dura una lettura, quindi fa parte della macchina.",
+		"setting.clockstart": "Orologio all'avvio",
+		"setting.clockstart.about": "La data e l'ora (UTC) dell'orologio della macchina quando viene accesa. Non vengono mai dal tuo computer. Fa parte della macchina, quindi un filmato ha bisogno dello stesso valore.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Il processore, per nome. L'elenco contiene ogni processore che PCem conosce. Ogni macchina ne accetta solo alcuni. Uno che la macchina non accetta viene rifiutato al caricamento del progetto, con un elenco di quelli che accetta. Il produttore segue dal nome, quindi non c'è altro da scegliere.",
 		"setting.cpuclockmhz": "Clock della CPU (MHz)",

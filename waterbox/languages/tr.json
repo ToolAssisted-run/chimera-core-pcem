@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Makinenin sahip olduğunu bildirdiği sürücü modeli.",
 		"setting.cdspeed": "CD-ROM hızı",
 		"setting.cdspeed.about": "Sürücünün hız çarpanı. Bir okumanın ne kadar sürdüğünü değiştirir; bu yüzden makinenin bir parçasıdır.",
+		"setting.clockstart": "Başlangıçta saat",
+		"setting.clockstart.about": "Makine açıldığında saatindeki tarih ve saat (UTC). Bunlar asla sizin bilgisayarınızdan gelmez. Makinenin bir parçasıdır, bu yüzden bir film aynı değere ihtiyaç duyar.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "İşlemci, adıyla. Listede PCem'in bildiği her işlemci var. Her makine yalnızca bazılarını kabul eder. Makinenin kabul etmediği bir işlemci, proje yüklenirken kabul ettiklerinin listesiyle birlikte reddedilir. Üretici addan anlaşılır; seçilecek başka bir şey yoktur.",
 		"setting.cpuclockmhz": "CPU saati (MHz)",

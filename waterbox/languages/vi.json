@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Máy báo rằng nó có mẫu ổ nào.",
 		"setting.cdspeed": "Tốc độ CD-ROM",
 		"setting.cdspeed.about": "Hệ số tốc độ của ổ. Nó thay đổi thời gian một lần đọc, nên là một phần của máy.",
+		"setting.clockstart": "Đồng hồ khi khởi động",
+		"setting.clockstart.about": "Ngày và giờ (UTC) trên đồng hồ của máy khi bật lên. Chúng không bao giờ lấy từ máy tính của bạn. Đây là một phần của máy, vì vậy một phim cần cùng giá trị.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Bộ xử lý, theo tên. Danh sách có mọi bộ xử lý mà PCem biết. Mỗi máy chỉ chấp nhận một số. Cái nào máy không chấp nhận sẽ bị từ chối khi dự án nạp, kèm danh sách những cái nó chấp nhận. Nhà sản xuất suy ra từ tên, nên không có gì khác để chọn.",
 		"setting.cpuclockmhz": "Tốc độ CPU (MHz)",

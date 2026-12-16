@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Model drive mana yang dilaporkan mesin sebagai miliknya.",
 		"setting.cdspeed": "Kecepatan CD-ROM",
 		"setting.cdspeed.about": "Pengali kecepatan drive. Ini mengubah lamanya sebuah pembacaan, jadi ini bagian dari mesin.",
+		"setting.clockstart": "Jam saat mulai",
+		"setting.clockstart.about": "Tanggal dan waktu (UTC) pada jam mesin saat dinyalakan. Keduanya tidak pernah berasal dari komputer Anda. Ini bagian dari mesin, jadi sebuah film memerlukan nilai yang sama.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Prosesor, menurut namanya. Daftarnya berisi setiap prosesor yang dikenal PCem. Setiap mesin hanya menerima sebagian dari mereka. Prosesor yang tidak diterima mesin ditolak saat proyek dimuat, dengan daftar prosesor yang diterima. Pabrikannya mengikuti dari namanya, jadi tidak ada lagi yang perlu dipilih.",
 		"setting.cpuclockmhz": "CPU Clock (MHz)",

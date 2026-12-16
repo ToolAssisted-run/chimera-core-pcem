@@ -23,6 +23,9 @@
  *                    timer, which is 18 * 65536 PIT periods of 1/1193182 s.
  *                    The 64-bit count goes after MAGIC in LBA 1. Prints 'C'.
  *                    A Pentium or later: there is no RDTSC before one.
+ *   MODE=5 (rtc)     read the BIOS RTC date (INT 1Ah AH=04h), BIOS RTC time
+ *                    (INT 1Ah AH=02h), and raw CMOS bytes 0x00..0x0E, 0x32,
+ *                    0x37 into LBA 1 after MAGIC, then print 'T'.
  *
  * So MAGIC at LBA 2 of an exported image can only have got there by a machine
  * READING it from the disk it was seeded with. That is the round trip, and it
@@ -82,6 +85,69 @@ mloop:
 	int	$0x13
 	jc	bad
 	movb	$'C', %al
+	jmp	say
+
+#elif MODE == 5
+	movw	$0x7e00, %di
+	movw	$magic, %si
+	movw	$16, %cx
+	rep	movsb
+	/* fill payload area with 0xff first */
+	movw	$0x7e10, %di
+	movb	$0xff, %al
+	movw	$48, %cx
+	rep	stosb
+
+	/* INT 1Ah AH=04h -> CH=century BCD, CL=year BCD, DH=month BCD, DL=day BCD */
+	clc
+	movb	$0x04, %ah
+	int	$0x1a
+	setc	%al
+	movb	%ch, 0x7e10
+	movb	%cl, 0x7e11
+	movb	%dh, 0x7e12
+	movb	%dl, 0x7e13
+	movb	%al, 0x7e14
+
+	/* INT 1Ah AH=02h -> CH=hour BCD, CL=min BCD, DH=sec BCD, DL=DST */
+	clc
+	movb	$0x02, %ah
+	int	$0x1a
+	setc	%al
+	movb	%ch, 0x7e15
+	movb	%cl, 0x7e16
+	movb	%dh, 0x7e17
+	movb	%dl, 0x7e18
+	movb	%al, 0x7e19
+
+	/* Raw CMOS registers 0x00..0x0E into 0x7e20..0x7e2e, plus 0x32, 0x37 */
+	xorw	%bx, %bx
+	movw	$0x7e20, %di
+cmos_loop:
+	movb	%bl, %al
+	outb	%al, $0x70
+	inb	$0x71, %al
+	movb	%al, (%di)
+	incw	%di
+	incw	%bx
+	cmpw	$0x0f, %bx
+	jb	cmos_loop
+	movb	$0x32, %al
+	outb	%al, $0x70
+	inb	$0x71, %al
+	movb	%al, 0x7e2f
+	movb	$0x37, %al
+	outb	%al, $0x70
+	inb	$0x71, %al
+	movb	%al, 0x7e30
+
+	movw	$0x0301, %ax		/* write one sector */
+	movw	$0x7e00, %bx
+	movw	$0x0002, %cx		/* cylinder 0, sector 2 = LBA 1 */
+	movw	$0x0080, %dx		/* head 0, drive 0x80 */
+	int	$0x13
+	jc	bad
+	movb	$'T', %al
 	jmp	say
 
 #elif MODE == 1

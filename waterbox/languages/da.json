@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Hvilken drevmodel maskinen melder, at den har.",
 		"setting.cdspeed": "CD-ROM-hastighed",
 		"setting.cdspeed.about": "Drevets hastighedsfaktor. Den ændrer, hvor lang tid en læsning tager, så den er en del af maskinen.",
+		"setting.clockstart": "Ur ved start",
+		"setting.clockstart.about": "Dato og klokkeslæt (UTC) på maskinens ur, når den tændes. De kommer aldrig fra din computer. Den er en del af maskinen, så en film skal have den samme værdi.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Processoren, med navn. Listen indeholder alle de processorer, PCem kender. Hver maskine accepterer kun nogle af dem. En, som maskinen ikke accepterer, afvises, når projektet indlæses, med en liste over dem, den accepterer. Producenten følger af navnet, så der er intet andet at vælge.",
 		"setting.cpuclockmhz": "CPU-clock (MHz)",
