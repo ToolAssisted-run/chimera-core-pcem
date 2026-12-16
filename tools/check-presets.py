@@ -87,9 +87,9 @@ def value_problem(decl, value):
         if not isinstance(value, bool):
             return f"{name} is a bool and the preset gives {value!r}"
         return None
-    if kind == "int":
+    if kind in ("int", "datetime"):
         if isinstance(value, bool) or not isinstance(value, int):
-            return f"{name} is an int and the preset gives {value!r}"
+            return f"{name} is a {kind} and the preset gives {value!r}"
         if decl.get("min") is not None and value < decl["min"]:
             return f"{name}={value} is below its minimum {decl['min']}"
         if decl.get("max") is not None and value > decl["max"]:

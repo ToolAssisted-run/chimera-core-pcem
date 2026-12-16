@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Melyik meghajtómodellt jelentse a gép, hogy van.",
 		"setting.cdspeed": "CD-ROM sebesség",
 		"setting.cdspeed.about": "A meghajtó sebességszorzója. Megváltoztatja, mennyi ideig tart egy olvasás, ezért a gép része.",
+		"setting.clockstart": "Óra induláskor",
+		"setting.clockstart.about": "A dátum és az idő (UTC) a gép óráján, amikor bekapcsolják. Soha nem a te számítógépedről jönnek. A gép része, ezért egy filmnek ugyanez az érték kell.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "A processzor neve. A lista minden processzort tartalmaz, amelyet a PCem ismer. Minden gép csak néhányat fogad el. Az, amelyet a gép nem fogad el, a projekt betöltésekor el lesz utasítva, a gép által elfogadottak listájával együtt. A gyártó a névből következik, így más nincs itt kiválasztani.",
 		"setting.cpuclockmhz": "CPU órajel (MHz)",

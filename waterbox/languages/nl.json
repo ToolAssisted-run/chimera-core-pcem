@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Welk stationsmodel de machine meldt dat hij heeft.",
 		"setting.cdspeed": "CD-ROM-snelheid",
 		"setting.cdspeed.about": "De snelheidsvermenigvuldiger van het station. Het verandert hoe lang een leesactie duurt, dus het hoort bij de machine.",
+		"setting.clockstart": "Klok bij het starten",
+		"setting.clockstart.about": "De datum en tijd (UTC) op de klok van de machine wanneer ze wordt aangezet. Ze komen nooit van uw computer. Het hoort bij de machine, dus een film heeft dezelfde waarde nodig.",
 		"setting.cpu": "Processor",
 		"setting.cpu.about": "De processor, op naam. De lijst bevat elke processor die PCem kent. Elke machine accepteert alleen sommige ervan. Een processor die de machine niet accepteert, wordt geweigerd bij het laden van het project, met een lijst van de processors die wel worden geaccepteerd. De fabrikant volgt uit de naam, dus er is verder niets te kiezen.",
 		"setting.cpuclockmhz": "CPU-klok (MHz)",

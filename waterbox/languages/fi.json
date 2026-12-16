@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Mikä asemamalli kone ilmoittaa olevansa.",
 		"setting.cdspeed": "CD-ROM-nopeus",
 		"setting.cdspeed.about": "Aseman nopeuskerroin. Se muuttaa lukuun kuluvaa aikaa, joten se kuuluu koneeseen.",
+		"setting.clockstart": "Kello käynnistettäessä",
+		"setting.clockstart.about": "Päivämäärä ja kellonaika (UTC) koneen kellossa, kun se käynnistetään. Ne eivät koskaan tule tietokoneeltasi. Se on osa konetta, joten elokuva tarvitsee saman arvon.",
 		"setting.cpu": "Suoritin",
 		"setting.cpu.about": "Suoritin nimeltä. Luettelo sisältää kaikki suorittimet, jotka PCem tuntee. Jokainen kone hyväksyy vain osan niistä. Suoritin, jota kone ei hyväksy, hylätään projektin latautuessa, ja silloin näytetään luettelo niistä, jotka kone hyväksyy. Valmistaja seuraa nimestä, joten muuta ei ole valittavaa.",
 		"setting.cpuclockmhz": "CPU-kello (MHz)",

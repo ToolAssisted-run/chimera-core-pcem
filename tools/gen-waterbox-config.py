@@ -676,6 +676,12 @@ def main():
          "description": text("setting.lpt1device.about", "What is plugged into the first parallel port (LPT1): nothing, "
              "a Covox-style sound adapter (DAC), or a Disney Sound Source.")},
 
+        {"name": "clockStart", "display": text("setting.clockstart", "Clock at start"),
+         "type": "datetime", "default": 1009843200, "min": 0, "max": 4102444799,
+         "description": text("setting.clockstart.about", "The date and time (UTC) on the machine's clock when it is "
+             "switched on. It never comes from your computer. It is part of the "
+             "machine, so a movie needs the same value.")},
+
         {"name": "fpsNumerator", "display": text("setting.fpsnumerator", "Frames Per Second (numerator)"), "type": "int",
          "default": 100, "min": 1, "max": 1000,
          "description": text("setting.fpsnumerator.about", "How much time of the emulated PC one frame is. 100/1 means a "

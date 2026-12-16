@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Le modèle de lecteur que la machine dit avoir.",
 		"setting.cdspeed": "Vitesse du lecteur CD-ROM",
 		"setting.cdspeed.about": "Le multiplicateur de vitesse du lecteur. Il change la durée d'une lecture, il fait donc partie de la machine.",
+		"setting.clockstart": "Horloge au démarrage",
+		"setting.clockstart.about": "La date et l'heure (UTC) de l'horloge de la machine quand elle est allumée. Elles ne viennent jamais de votre ordinateur. Cela fait partie de la machine : un film a donc besoin de la même valeur.",
 		"setting.cpu": "Processeur",
 		"setting.cpu.about": "Le processeur, par son nom. La liste contient tous les processeurs que PCem connaît. Chaque machine n'en accepte que certains. Un processeur que la machine n'accepte pas est refusé au chargement du projet, avec la liste de ceux qu'elle accepte. Le fabricant découle du nom, il n'y a donc rien d'autre à choisir.",
 		"setting.cpuclockmhz": "Horloge du processeur (MHz)",

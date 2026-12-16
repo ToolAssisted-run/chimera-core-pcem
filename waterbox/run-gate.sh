@@ -990,6 +990,101 @@ PY
 	fi
 fi
 
+# ------------------------------- 4l. the CMOS clock is clockStart (chimera#848)
+# Without a default .nvr (ga686bx), Award BIOS saw an empty CMOS and fell back
+# to 1998-01-01 (which fails Windows XP's date check). clockStart seeds the CMOS
+# RTC and PCem's internal clock in UTC, defaulting to 2002-01-01 00:00:00.
+rtc_check() {  # <workdir> <clockStart or "none"> <wantDate> <wantHourMin or "">
+	rw="$work/rtc/w_$1"; ro="$work/rtc/o_$1"
+	rm -rf "$rw" "$ro"; mkdir -p "$rw" "$ro"
+	cp "$gw/ga686bx_6BX.F2a" "$gw/voodoo3_3000_3k12sd.rom" "$gw/awe32.raw" "$gw/mda.rom" "$rw/"
+	cp "$work/hdd/rtc.img" "$rw/boot.img"
+	cp "$work/hdd/blank.img" "$rw/disk.img"
+	hdd_settings "$rw"
+	if [ "$2" != "none" ]; then
+		python3 - "$rw/settings" "$2" <<'RTCSET'
+import json, sys
+p, ts = sys.argv[1], int(sys.argv[2])
+d = json.load(open(p))
+d["clockStart"] = ts
+json.dump(d, open(p, "w"))
+RTCSET
+	fi
+	"$root/build/wbx/run-wbx" "$root/build/wbx/pcem.wbx" "$rw" 2500 \
+		--savedata-out "$ro" > "$work/rtc_$1.log" 2>&1 || true
+	python3 - "$ro/disk.img" "$3" "$4" <<'RTCREAD'
+import os, sys
+img, want_date, want_hm = sys.argv[1:4]
+if not os.path.exists(img):
+    sys.exit(1)
+d = open(img, "rb").read(1024)[512:]
+if d[:16] != b"CHIMERA-PCEM-HD!":
+    sys.exit(1)
+got_date = "%02x%02x-%02x-%02x" % (d[16], d[17], d[18], d[19])
+got_hm = "%02x:%02x" % (d[21], d[22])
+date_cf, time_cf = d[20], d[25]
+if date_cf != 0 or time_cf != 0 or got_date != want_date:
+    print("FAIL got date=%s time=%s cf=%d/%d want=%s %s" % (got_date, got_hm, date_cf, time_cf, want_date, want_hm), file=sys.stderr)
+    sys.exit(1)
+if want_hm and got_hm != want_hm:
+    print("FAIL got hm=%s want=%s" % (got_hm, want_hm), file=sys.stderr)
+    sys.exit(1)
+print("%s %s:%02x" % (got_date, got_hm, d[23]))
+RTCREAD
+}
+
+rdef=$(rtc_check default none 2002-01-01 "" 2>>"$work/rtc.err" || true)
+r05=$(rtc_check 2005 1117197868 2005-05-27 12:44 2>>"$work/rtc.err" || true)
+r99=$(rtc_check 1999 929442030 1999-06-15 10:20 2>>"$work/rtc.err" || true)
+if [ -n "$rdef" ] && [ -n "$r05" ] && [ -n "$r99" ]; then
+	report PASS "the CMOS RTC matches clockStart" "default=$rdef; custom=$r05, $r99"
+else
+	report FAIL "the CMOS RTC matches clockStart" "def=[$rdef] 2005=[$r05] 1999=[$r99] $(tr '\n' ' ' < "$work/rtc.err" 2>/dev/null)"
+fi
+
+if [ -x "$run" ] && [ -f "$pkg" ]; then
+	rj="$work/rtc/project"; rm -rf "$rj"; mkdir -p "$rj/files" "$rj/out"
+	cp "$work/hdd/rtc.img" "$rj/files/boot.img"
+	cp "$work/hdd/blank.img" "$rj/files/disk.img"
+	if python3 "$here/tests/make-project.py" "$pkg" "$rj/p.chimeraProject" 2500 \
+		--setting "machine=ga686bx - [Slot 1] Gigabyte GA-686BX" \
+		--setting "cpu=Pentium II/450" --setting "fpu=builtin" \
+		--setting "memSizeKB=16384" \
+		--setting "videoCard=v3_3000 - 3DFX Voodoo 3 3000" \
+		--setting "soundCard=none - None" \
+		--setting "hddController=ide - [IDE] Standard IDE" \
+		--setting "cdDrive=None" --setting "driveBType=None" \
+		--setting "videoSpeed=Fast VLB/PCI" \
+		--setting "clockStart=1117197868" \
+		--file "floppy_a=$rj/files/boot.img" --file "hdd=$rj/files/disk.img" \
+		--firmware "ga686bx_6BX.F2a=$roms/ga686bx/6BX.F2a" \
+		--firmware "voodoo3_3000_3k12sd.rom=$roms/voodoo3_3000/3k12sd.rom" \
+		--firmware "mda.rom=$roms/mda.rom" > "$rj/make.log" 2>&1 \
+	   && "$run" --project "$rj/p.chimeraProject" "$pkg" --files "$rj/files" \
+		--firmware "ga686bx_6BX.F2a=$roms/ga686bx/6BX.F2a" \
+		--firmware "voodoo3_3000_3k12sd.rom=$roms/voodoo3_3000/3k12sd.rom" \
+		--firmware "mda.rom=$roms/mda.rom" \
+		--export-savedata "$rj/out" >> "$rj/run.log" 2>&1 \
+	   && re=$(python3 - "$rj/out/disk.img" "2005-05-27" "12:44" <<'RTCENG'
+import os, sys
+img, want_date, want_hm = sys.argv[1:4]
+if not os.path.exists(img): sys.exit(1)
+d = open(img, "rb").read(1024)[512:]
+if d[:16] != b"CHIMERA-PCEM-HD!": sys.exit(1)
+got_date = "%02x%02x-%02x-%02x" % (d[16], d[17], d[18], d[19])
+got_hm = "%02x:%02x" % (d[21], d[22])
+if d[20] != 0 or d[25] != 0 or got_date != want_date or got_hm != want_hm: sys.exit(1)
+print("%s %s:%02x" % (got_date, got_hm, d[23]))
+RTCENG
+	   ); then
+		report PASS "clockStart through the engine" "chimera-run --project: $re"
+	else
+		report FAIL "clockStart through the engine" "see build/gate/rtc/project"
+	fi
+else
+	report SKIP "clockStart through the engine" "no chimera-run"
+fi
+
 # ------------------------------------------------------- 5. savestates
 if "$root/build/wbx/run-wbx" "$root/build/wbx/pcem.wbx" "$gw" 600 > /dev/null 2>&1; then
 	report PASS "600-frame run for the state legs"

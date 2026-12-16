@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Ce model de unitate raportează aparatul că are.",
 		"setting.cdspeed": "Viteza CD-ROM",
 		"setting.cdspeed.about": "Multiplicatorul de viteză al unității. Schimbă cât durează o citire, deci face parte din aparat.",
+		"setting.clockstart": "Ceasul la pornire",
+		"setting.clockstart.about": "Data și ora (UTC) de pe ceasul mașinii când este pornită. Nu vin niciodată de la computerul dvs. Face parte din mașină, deci un film are nevoie de aceeași valoare.",
 		"setting.cpu": "Procesor",
 		"setting.cpu.about": "Procesorul, după nume. Lista conține fiecare procesor pe care îl cunoaște PCem. Fiecare aparat acceptă doar unii dintre ei. Unul pe care aparatul nu îl acceptă este refuzat la încărcarea proiectului, cu o listă a celor pe care le acceptă. Producătorul rezultă din nume, deci nu mai este nimic de ales.",
 		"setting.cpuclockmhz": "Ceas CPU (MHz)",

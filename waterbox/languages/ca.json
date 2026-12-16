@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Quin model d'unitat diu la màquina que té.",
 		"setting.cdspeed": "Velocitat de CD-ROM",
 		"setting.cdspeed.about": "El multiplicador de velocitat de la unitat. Canvia quant triga una lectura, de manera que forma part de la màquina.",
+		"setting.clockstart": "Rellotge a l'arrencada",
+		"setting.clockstart.about": "La data i l'hora (UTC) del rellotge de la màquina quan s'encén. Mai no vénen del vostre ordinador. Forma part de la màquina, així que una pel·lícula necessita el mateix valor.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "El processador, pel seu nom. La llista té tots els processadors que coneix PCem. Cada màquina n'accepta només alguns. Un que la màquina no accepta es rebutja en carregar el projecte, amb una llista dels que sí que accepta. El fabricant surt del nom, de manera que no hi ha res més a triar.",
 		"setting.cpuclockmhz": "Velocitat de la CPU (MHz)",

@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "机器报告自己拥有的驱动器型号。",
 		"setting.cdspeed": "CD-ROM 速度",
 		"setting.cdspeed.about": "驱动器的速度倍数。它改变一次读取所需的时间，因此它属于机器的一部分。",
+		"setting.clockstart": "启动时的时钟",
+		"setting.clockstart.about": "机器开机时其时钟上的日期和时间（UTC）。它们从不来自你的电脑。它是机器的一部分，所以录像需要相同的值。",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "处理器，按名称选择。列表中包含 PCem 所知的每一款处理器。每台机器只接受其中一部分。项目载入时，若选择了机器不接受的处理器，会被拒绝，并列出它所接受的处理器。制造商由名称决定，因此无需再选择其他内容。",
 		"setting.cpuclockmhz": "CPU 时钟（MHz）",

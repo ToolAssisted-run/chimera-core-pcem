@@ -39,6 +39,8 @@
 		"setting.cdmodel.about": "Který model mechaniky stroj hlásí, že má.",
 		"setting.cdspeed": "Rychlost CD-ROM",
 		"setting.cdspeed.about": "Násobek rychlosti mechaniky. Mění, jak dlouho trvá čtení, takže je součástí stroje.",
+		"setting.clockstart": "Hodiny při startu",
+		"setting.clockstart.about": "Datum a čas (UTC) na hodinách stroje, když se zapne. Nikdy nepocházejí z vašeho počítače. Je to součást stroje, takže film potřebuje stejnou hodnotu.",
 		"setting.cpu": "CPU",
 		"setting.cpu.about": "Procesor podle názvu. Seznam obsahuje každý procesor, který PCem zná. Každý stroj přijímá jen některé z nich. Ten, který stroj nepřijímá, se odmítne při načtení projektu a zobrazí se seznam těch, které přijímá. Výrobce vyplývá z názvu, takže není nic jiného k volbě.",
 		"setting.cpuclockmhz": "Takt CPU (MHz)",

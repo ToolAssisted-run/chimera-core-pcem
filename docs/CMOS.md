@@ -113,3 +113,42 @@ back with **1,937** lit pixels, because the machine is sitting at 162.
   The three bytes are the AT's own contract and are the same on every AT-class
   BIOS, which is why it is only those three - but that is an argument, not a
   measurement.
+
+## The RTC clock setting (owner, 2026-12-16, chimera issue 848)
+
+### Why Windows XP reported "Invalid System Time"
+
+When a board has no shipped default `.nvr` file (such as `ga686bx`), PCem's
+`loadnvr()` (`nvr.c:365-377`) fills `nvrram` with `0xff`, writes `1980-01-01`
+to CMOS, and returns without calling `time_internal_set_nvrram(nvrram)` or
+clearing diagnostic byte `0x0e`. On boot, Award BIOS `6BX.F2a` saw the bad
+clock state and fell back to `1998-01-01`, so Windows XP popped up
+"Invalid System Time" after installation.
+
+### What was added
+
+- Added a `clockStart` setting (`type: "datetime"`, `min: 0` = `1970-01-01
+  00:00:00` UTC, `max: 4102444799` = `2099-12-31 23:59:59` UTC, default
+  `1009843200` = `2002-01-01 00:00:00` UTC; owner-decided 2026-12-16 so
+  Windows XP works without changing settings manually).
+- Copied translations for `setting.clockstart` and `setting.clockstart.about`
+  into all 26 `waterbox/languages/*.json` files.
+- Added `apply_rtc_clock()` in `waterbox/pcem-driver.c` (called right after
+  `apply_cmos()` while keeping `enable_sync = 0`), seeding the MC146818
+  clock bytes (`0x00, 0x02, 0x04, 0x06..0x09`), status/diagnostic bytes
+  (`0x0a=0x26`, `0x0b=RTC_2412`, `0x0c=0`, `0x0d=RTC_VRT`, clearing
+  `0x0e` when `0xff`), century byte `0x32`, and calling
+  `time_internal_set_nvrram(nvrram)` (plus TC8521 for `t1000`/`t1200`).
+
+### Measured on ga686bx (`6BX.F2a`) via `MODE=5` (`rtc.img`)
+
+- Before fix: `INT 1Ah` returned `1998-01-01 00:00:18` (century `0x19`).
+- Default (`1009843200`): `INT 1Ah` returned `2002-01-01 00:00:20` (`CMOS 0x32=20`, `0x0e=00`).
+- `clockStart = 1117197868` (`2005-05-27 12:44:28` UTC): `2005-05-27 12:44:48`.
+- `clockStart = 929442030` (`1999-06-15 10:20:30` UTC): `1999-06-15 10:20:50` (`CMOS 0x32=19`).
+- `clockStart = 0` (`1970-01-01 00:00:00` UTC): Award BIOS mapped year `< 80`
+  (`1970`) to `2070-01-01 00:00:20`.
+- An interactive Windows XP installation was not re-run; verification was done
+  through BIOS `INT 1Ah` and raw CMOS checks in `run-wbx` and `chimera-run`.
+  With `apply_rtc_clock()` commented out, the default check failed with
+  `1998-01-01`.
